@@ -4,14 +4,14 @@ O site não sai do ar durante a mudança: a Netlify continua a servir até ao pa
 O registro do `falcaoobras.pt` fica na **one.com** (o Cloudflare não registra domínios `.pt`);
 o que muda é o DNS e a hospedagem.
 
-## 1. Criar o projeto
+## 1. Criar o projeto (feito em 25/12/2026)
 
 Cloudflare → *Workers & Pages → Create → Pages → Import an existing Git repository*:
 
 | Campo | Valor |
 |---|---|
 | Repositório | `JNTelados/falcao-obras` |
-| Nome do projeto | `falcao-gas` |
+| Nome do projeto | `falcao-obras` (https://falcao-obras.pages.dev) |
 | Branch de produção | `main` |
 | Framework preset | *None* |
 | Build command | `pnpm build:static` |
@@ -22,7 +22,7 @@ Cloudflare → *Workers & Pages → Create → Pages → Import an existing Git 
 
 Conferir o site no endereço `*.pages.dev` antes de continuar.
 
-## 2. Adicionar o domínio ao Cloudflare
+## 2. Adicionar o domínio ao Cloudflare (feito em 25/12/2026)
 
 *Add a domain* → `falcaoobras.pt` → plano **Free**. Conferir que os registros atuais foram
 importados, com a nuvem **cinzenta** (*DNS only*), para o site continuar na Netlify por enquanto:
@@ -40,7 +40,7 @@ Desligar na one.com e só continuar quando o registro DS desaparecer (pode levar
 
 ## 4. Trocar os nameservers na one.com
 
-Substituir `ns01.one.com` e `ns02.one.com` pelos dois que o Cloudflare indicar.
+Substituir `ns01.one.com` e `ns02.one.com` por `logan.ns.cloudflare.com` e `olivia.ns.cloudflare.com`.
 Esperar o domínio aparecer como *Active* no Cloudflare.
 
 ## 5. Ligar o domínio ao Pages
