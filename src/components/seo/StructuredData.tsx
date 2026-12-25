@@ -13,8 +13,9 @@ export function StructuredData() {
       {
         '@type': ['LocalBusiness', 'GeneralContractor', 'Plumber'],
         '@id': `${url}/#business`,
-        name: COMPANY.legalName,
-        alternateName: COMPANY.name,
+        name: COMPANY.name,
+        legalName: COMPANY.legalName,
+        alternateName: COMPANY.legalName,
         description:
           'Empresa especializada em instalações de gás, águas e esgotos, remodelações gerais e pinturas, com técnicos certificados e garantia por escrito.',
         slogan: COMPANY.tagline,
@@ -22,7 +23,7 @@ export function StructuredData() {
         telephone: COMPANY.phones.map((p) => `+${p.raw}`),
         email: COMPANY.email,
         image: `${url}/og-image.png`,
-        logo: `${url}/brand/lockup-horizontal-dark.png`,
+        logo: `${url}/brand/logo.png`,
         priceRange: '€€',
         foundingDate: String(COMPANY.founded),
         address: {
@@ -75,7 +76,7 @@ export function StructuredData() {
         sameAs: [whatsappHref()],
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: 'Serviços Falcão Obras & Remodelações',
+          name: 'Serviços Falcão Gás',
           itemListElement: [
             'Instalações de gás',
             'Águas e esgotos',
@@ -95,7 +96,7 @@ export function StructuredData() {
         '@type': 'WebSite',
         '@id': `${url}/#website`,
         url,
-        name: COMPANY.legalName,
+        name: COMPANY.name,
         inLanguage: ['pt-BR', 'en'],
         publisher: { '@id': `${url}/#business` },
       },

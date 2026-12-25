@@ -1,12 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Phone, X } from 'lucide-react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useMenosMovimento } from '@/lib/useMenosMovimento';
+import { X } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
 import { COMPANY, whatsappHref } from '@/lib/site';
 import { EASE } from '@/lib/motion';
-import { cn } from '@/lib/utils';
 
 /** Ícone oficial do WhatsApp (lucide não inclui a marca). */
 function WhatsAppGlyph({ className }: { className?: string }) {
@@ -18,34 +18,17 @@ function WhatsAppGlyph({ className }: { className?: string }) {
 }
 
 /**
- * Botão fixo de WhatsApp com tooltip, anel pulsante e balão proativo.
+ * Botão fixo de WhatsApp com balão ao passar o rato e anel pulsante.
  */
 export function WhatsAppFloat() {
   const { t } = useI18n();
-  const reduce = useReducedMotion();
+  const reduce = useMenosMovimento();
   const [showBubble, setShowBubble] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-
-  // Balão proativo após 9s de navegação, uma única vez por sessão.
-  useEffect(() => {
-    if (dismissed) return;
-    try {
-      if (window.sessionStorage.getItem('falcao.wa.bubble') === '1') return;
-    } catch {
-      /* storage indisponível: segue com o balão */
-    }
-    const timer = window.setTimeout(() => setShowBubble(true), 9000);
-    return () => window.clearTimeout(timer);
-  }, [dismissed]);
 
   const closeBubble = () => {
     setShowBubble(false);
     setDismissed(true);
-    try {
-      window.sessionStorage.setItem('falcao.wa.bubble', '1');
-    } catch {
-      /* ignora */
-    }
   };
 
   return (
@@ -102,17 +85,6 @@ export function WhatsAppFloat() {
           {t.whatsappFloat.label}
         </span>
       </motion.a>
-
-      {/* Atalho de chamada em ecrãs pequenos */}
-      <a
-        href={`tel:+${COMPANY.phones[0].raw}`}
-        aria-label={`${t.contact.callNow} ${COMPANY.phones[0].display}`}
-        className={cn(
-          'inline-flex h-11 w-11 items-center justify-center rounded-full bg-graphite-950 text-white shadow-card ring-4 ring-white/70 transition-transform duration-300 hover:scale-105 sm:hidden',
-        )}
-      >
-        <Phone className="h-5 w-5" aria-hidden="true" />
-      </a>
     </div>
   );
 }

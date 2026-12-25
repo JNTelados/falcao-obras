@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useMenosMovimento } from '@/lib/useMenosMovimento';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { EASE } from '@/lib/motion';
@@ -14,7 +15,7 @@ interface CardProps {
 
 /** Cartão base: bordas suaves, sombra leve e microinteração discreta. */
 export function Card({ children, className, interactive = true }: CardProps) {
-  const reduce = useReducedMotion();
+  const reduce = useMenosMovimento();
   return (
     <motion.div
       whileHover={reduce || !interactive ? undefined : { y: -5 }}

@@ -44,7 +44,7 @@ export function Section({
   const Tag = as;
   const spacings = {
     compact: 'py-14 sm:py-16',
-    default: 'py-18 sm:py-22 lg:py-30',
+    default: 'pb-20 pt-26 lg:py-30',
     loose: 'py-22 sm:py-30 lg:py-36',
   } as const;
 
@@ -52,7 +52,7 @@ export function Section({
     <Tag
       id={id}
       aria-labelledby={labelledBy}
-      className={cn('relative scroll-mt-24', spacings[spacing], className)}
+      className={cn('relative', spacings[spacing], className)}
     >
       {children}
     </Tag>

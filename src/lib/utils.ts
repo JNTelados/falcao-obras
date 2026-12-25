@@ -5,13 +5,11 @@ export function cn(...classes: (string | false | null | undefined)[]): string {
   return classes.filter(Boolean).join(' ');
 }
 
-/** Rola suavemente até uma secção, respeitando a altura do cabeçalho fixo. */
+/** Rola suavemente até uma secção; o menu flutua por cima e cada secção já reserva esse espaço. */
 export function scrollToSection(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
-  const header = document.querySelector<HTMLElement>('[data-site-header]');
-  const offset = (header?.offsetHeight ?? 72) + 12;
-  const top = el.getBoundingClientRect().top + window.scrollY - offset;
+  const top = el.getBoundingClientRect().top + window.scrollY;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
 }

@@ -1,133 +1,89 @@
 'use client';
 
-import { ArrowRight } from 'lucide-react';
+import { useRef } from 'react';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useMenosMovimento } from '@/lib/useMenosMovimento';
 import { useI18n } from '@/i18n/I18nProvider';
-import { DIFFERENTIAL_IDS, whatsappHref } from '@/lib/site';
+import { DIFFERENTIAL_IDS } from '@/lib/site';
 import { Container, Section } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { RevealGroup, RevealItem } from '@/components/ui/Reveal';
-import { DIFFERENTIAL_ICONS, PROCESS_ICONS } from '@/components/ui/icons';
-import { Button, LinkButton } from '@/components/ui/Button';
-import { WhatsAppGlyph } from '@/components/ui/WhatsAppFloat';
-import { scrollToSection } from '@/lib/utils';
+import { DIFFERENTIAL_ICONS } from '@/components/ui/icons';
+import { Falcao } from '@/components/arte/Falcao';
 
 export function Differentials() {
   const { t } = useI18n();
+  const reduce = useMenosMovimento();
+
+  // O cano enche conforme a rolagem; o falcão vai na ponta da água.
+  const cano = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: cano, offset: ['start 0.85', 'end 0.55'] });
+  const suave = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+  const cheio = useTransform(suave, (v) => Math.min(1, Math.max(0, v)));
+  const ponta = useTransform(cheio, (v) => `${v * 100}%`);
 
   return (
-    <Section
-      id="diferenciais"
-      className="overflow-hidden bg-graphite-950"
-      labelledBy="diferenciais-title"
-    >
-      {/* Fundo decorativo */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_45%_at_15%_0%,rgba(37,154,166,0.16),transparent_60%),radial-gradient(55%_45%_at_85%_10%,rgba(223,174,51,0.14),transparent_60%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-500/50 to-transparent"
-      />
-
-      <Container size="wide" className="relative">
+    <Section id="diferenciais" className="overflow-hidden bg-aqua-500 text-white" labelledBy="diferenciais-title">
+      <Container size="wide">
         <SectionHeading
           eyebrow={t.differentials.eyebrow}
           title={t.differentials.title}
           subtitle={t.differentials.subtitle}
           tone="light"
+          align="left"
           titleId="diferenciais-title"
         />
 
-        {/* Grid simétrico de 6 diferenciais */}
-        <RevealGroup
-          as="ul"
-          className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-          staggerChildren={0.08}
-        >
-          {DIFFERENTIAL_IDS.map((id, index) => {
+        <RevealGroup as="ul" className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3" staggerChildren={0.07}>
+          {DIFFERENTIAL_IDS.map((id) => {
             const item = t.differentials.items[id];
             const Icon = DIFFERENTIAL_ICONS[id];
             return (
-              <RevealItem
-                as="li"
-                key={id}
-                className="group relative flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-400/30 hover:bg-white/[0.07]"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold-400/12 text-gold-300 ring-1 ring-gold-400/25 transition-colors duration-300 group-hover:bg-gold-400/20">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </span>
-                  <span className="font-display text-2xs font-bold uppercase tracking-[0.2em] text-graphite-500">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
+              <RevealItem as="li" key={id} className="flex gap-4">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-flame-400 text-graphite-900">
+                  <Icon className="h-7 w-7" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="font-display text-xl leading-tight">{item.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-white/90">{item.text}</p>
                 </div>
-                <h3 className="mt-5 font-display text-lg font-semibold text-white">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-graphite-400">{item.text}</p>
               </RevealItem>
             );
           })}
         </RevealGroup>
 
-        {/* Processo em 4 passos */}
-        <div className="mt-20">
-          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-xl">
-              <span className="inline-flex items-center gap-2 text-2xs font-bold uppercase tracking-[0.24em] text-gold-300">
-                <span className="h-px w-8 bg-gradient-to-r from-transparent to-gold-300" aria-hidden="true" />
-                {t.process.eyebrow}
-              </span>
-              <h3 className="mt-4 font-display text-2xl font-semibold text-white sm:text-3xl">
-                {t.process.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-graphite-400">{t.process.subtitle}</p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Button
-                variant="secondary"
-                onClick={() => scrollToSection('contacto')}
-                iconRight={<ArrowRight className="h-4 w-4" />}
-              >
-                {t.hero.ctaPrimary}
-              </Button>
-              <LinkButton
-                href={whatsappHref()}
-                external
-                variant="outlineLight"
-                iconLeft={<WhatsAppGlyph className="h-4.5 w-4.5" />}
-              >
-                {t.hero.ctaSecondary}
-              </LinkButton>
-            </div>
-          </div>
+        <div className="mt-20 lg:mt-28">
+          <h3 className="font-display text-[2.1rem] leading-[1.06] sm:text-5xl lg:text-[3.6rem]">{t.process.title}</h3>
+          <p className="mt-4 max-w-2xl text-lg text-white/90">{t.process.subtitle}</p>
 
-          <RevealGroup as="ol" className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" staggerChildren={0.08}>
-            {t.process.steps.map((step, index) => {
-              const Icon = PROCESS_ICONS[index % PROCESS_ICONS.length];
-              return (
-                <RevealItem
-                  as="li"
-                  key={step.title}
-                  className="relative flex h-full flex-col rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-transparent p-6"
-                >
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-graphite-900 text-gold-300 ring-1 ring-white/10">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+          <div ref={cano} className="relative mt-14 lg:mt-28">
+            {/* cano na horizontal (computador) */}
+            <div className="absolute inset-x-0 top-0 hidden h-6 rounded-full bg-graphite-900 p-1.5 lg:block" aria-hidden="true">
+              <motion.div className="h-full origin-left rounded-full bg-flame-400" style={{ scaleX: reduce ? 1 : cheio }} />
+              <motion.div className="absolute inset-y-0 left-0" style={{ left: reduce ? '100%' : ponta }}>
+                <Falcao contorno className="bater absolute bottom-2 right-0 h-24 w-auto max-w-none translate-x-1/3" />
+              </motion.div>
+            </div>
+            {/* cano na vertical (celular) */}
+            <div className="absolute inset-y-0 left-0 w-6 rounded-full bg-graphite-900 p-1.5 lg:hidden" aria-hidden="true">
+              <motion.div className="h-full origin-top rounded-full bg-flame-400" style={{ scaleY: reduce ? 1 : cheio }} />
+            </div>
+
+            <ol className="grid gap-10 pl-14 lg:grid-cols-4 lg:gap-8 lg:pl-0 lg:pt-14">
+              {t.process.steps.map((step, i) => (
+                <li key={step.title} className="relative">
+                  <span
+                    className="absolute -left-14 top-0 grid h-12 w-12 -translate-x-3 place-items-center rounded-full border-4 border-graphite-900 bg-white font-display text-xl text-graphite-900 lg:-top-14 lg:left-0 lg:translate-x-0 lg:-translate-y-3"
+                    aria-hidden="true"
+                  >
+                    {i + 1}
                   </span>
-                  <span className="mt-5 font-display text-3xl font-semibold leading-none text-white/12">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <h4 className="mt-3 text-[0.95rem] font-semibold text-white">{step.title}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-graphite-400">{step.text}</p>
-                  {index < t.process.steps.length - 1 ? (
-                    <span
-                      aria-hidden="true"
-                      className="absolute -right-2.5 top-1/2 hidden h-px w-5 bg-gradient-to-r from-gold-400/60 to-transparent lg:block"
-                    />
-                  ) : null}
-                </RevealItem>
-              );
-            })}
-          </RevealGroup>
+                  <h4 className="font-display text-2xl leading-tight">{step.title}</h4>
+                  <p className="mt-2 text-base leading-relaxed text-white/90">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </Container>
     </Section>

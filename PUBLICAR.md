@@ -113,7 +113,7 @@ Depois, atualize o endereço no projeto para o SEO ficar correto:
 | Todos os textos (PT e EN) | `src/i18n/dictionaries.ts` |
 | Telefones, e-mail, endereço, horários, taxas | `src/lib/site.ts` |
 | Cores, sombras, animações | `tailwind.config.ts` |
-| Imagem de partilha (WhatsApp/redes) | `python scripts/build_og_image.py` |
+| Imagem de partilha (WhatsApp/redes) | `node scripts/gerar-logos.mjs` |
 
 ---
 

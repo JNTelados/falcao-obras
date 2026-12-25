@@ -4,7 +4,9 @@
  */
 
 export const COMPANY = {
-  name: 'Falcão',
+  /** Marca exibida (logo). */
+  name: 'Falcão Gás',
+  /** Nome completo da empresa, usado no rodapé e nos dados legais. */
   legalName: 'Falcão Obras & Remodelações',
   tagline: 'Olho de falcão, mão de profissional.',
   /** Endereço público do site (usado em SEO, partilha e dados estruturados). */
@@ -69,8 +71,8 @@ export const mapsEmbedSrc = () => {
 /** Chaves das secções usadas na navegação, no rodapé e nos links de âncora. */
 export const SECTION_IDS = [
   'inicio',
-  'sobre',
   'servicos',
+  'sobre',
   'diferenciais',
   'depoimentos',
   'equipa',
@@ -125,3 +127,6 @@ export const FAQ_IDS = [
 export type FaqId = (typeof FAQ_IDS)[number];
 
 export const TREATMENT_IDS = SERVICE_IDS;
+
+/** Evento que manda um serviço da galeria para a caixa de ferramentas. */
+export const EVENTO_PEDIDO = 'falcao:pedido';

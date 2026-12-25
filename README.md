@@ -62,16 +62,15 @@ scripts/                  # geração de assets e verificações automatizadas
 
 ## Identidade visual
 
-- **Paleta**: cinzas (`graphite`), dourado (`gold`), amarelo de gás (`flame`),
-  vermelho técnico (`ember`) e verde-água (`aqua`).
-- **Tipografia**: Plus Jakarta Sans (títulos) + Inter (texto).
-- **Logo**: extraída da arte enviada, com matte por região (geometria × luminância)
-  e ruído de fundo removido. Ficheiros em `public/brand/`:
-  `lockup-horizontal.png`, `emblem.png`, `wordmark.png`, `tagline.png`,
-  `logo-stacked.png`, `logo-original.png` e os ícones/favicons.
-  Como é uma marca metálica (prata + dourado), ela é sempre apresentada sobre
-  superfície escura — topbar, navbar (chip escuro), painéis e rodapé — onde
-  mantém o brilho original.
+- **Paleta**, tirada da logo: azul-marinho (`graphite`), vermelho (`ember`),
+  laranja (`gold`), amarelo (`flame`), azul da chama (`aqua`) e creme (`canvas`).
+- **Tipografia**: Alfa Slab One (títulos) + Barlow (texto).
+- **Logo**: vetorial, em `public/brand/`: `logo.svg` (fundos claros),
+  `logo-claro.svg` (fundos escuros) e `falcao.svg` (só o símbolo).
+  Os traçados usados pelas animações ficam em `src/lib/logo-shapes.ts`.
+  Depois de editar um SVG, rode `node scripts/gerar-logos.mjs` para refazer os PNG.
+- **Abertura animada**: `src/components/palco/`. `?p=0.42` no endereço salta para
+  esse ponto da cena, útil para conferir ou tirar prints.
 
 ---
 
@@ -127,11 +126,9 @@ Sem endpoint configurado, o pedido é encaminhado para o **WhatsApp** da empresa
 
 | Script | Função |
 | --- | --- |
-| `build_logo_assets.py` | Extrai/limpa a logo e gera todas as variantes + ícones |
-| `build_og_image.py` | Gera `public/og-image.png` |
+| `gerar-logos.mjs` | Gera os PNG (ícones, imagem de partilha) a partir dos SVG em `public/brand` |
 | `diagnose.mjs` / `diagnose2.mjs` | Overflow, capturas por secção, auditoria de a11y |
 | `check-lang.mjs` / `debug-lang.mjs` | Verificação da troca PT-BR ⇄ EN |
-| `logo_probe*.py` | Medições da arte original (geometria da logo) |
 
 Executar (usa o Edge/Chromium já instalado, via `playwright-core`):
 
@@ -147,4 +144,4 @@ node scripts/check-lang.mjs
 - **Textos e traduções**: `src/i18n/dictionaries.ts` (pt e en lado a lado).
 - **Telefones, e-mail, endereço, horários, estatísticas**: `src/lib/site.ts`.
 - **Cores, sombras, animações**: `tailwind.config.ts`.
-- **Imagem de partilha**: rode `python scripts/build_og_image.py` após editar textos.
+- **Imagem de partilha**: rode `node scripts/gerar-logos.mjs` após editar textos.

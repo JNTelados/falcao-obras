@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
+import { useMenosMovimento } from '@/lib/useMenosMovimento';
 import { cn } from '@/lib/utils';
 import { EASE, viewportOnce } from '@/lib/motion';
 
@@ -84,7 +85,7 @@ export function Reveal({
   as = 'div',
   amount,
 }: RevealProps) {
-  const reduce = useReducedMotion();
+  const reduce = useMenosMovimento();
   const { ref, state, ready, mounted } = useRevealState<HTMLDivElement>(amount);
   const MotionTag = motion[as] as typeof motion.div;
 
@@ -134,7 +135,7 @@ export function RevealGroup({
   as = 'div',
   amount = 0.1,
 }: RevealGroupProps) {
-  const reduce = useReducedMotion();
+  const reduce = useMenosMovimento();
   const { ref, state, ready, mounted } = useRevealState<HTMLDivElement>(amount);
   const MotionTag = motion[as] as typeof motion.div;
 
@@ -175,7 +176,7 @@ export function RevealItem({
   as?: 'div' | 'li' | 'article';
   distance?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useMenosMovimento();
   const MotionTag = motion[as] as typeof motion.div;
   const Tag = as as 'div';
 

@@ -28,32 +28,16 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        'flex max-w-3xl flex-col gap-4',
+        'flex max-w-4xl flex-col gap-4',
         centered && 'mx-auto items-center text-center',
         className,
       )}
     >
-      <span
-        className={cn(
-          'inline-flex items-center gap-2 text-2xs font-bold uppercase tracking-[0.24em]',
-          tone === 'dark' ? 'text-gold-600' : 'text-gold-300',
-        )}
-      >
-        <span
-          className={cn(
-            'h-px w-8 rounded-full',
-            tone === 'dark'
-              ? 'bg-gradient-to-r from-transparent to-gold-500'
-              : 'bg-gradient-to-r from-transparent to-gold-300',
-          )}
-          aria-hidden="true"
-        />
-        {eyebrow}
-      </span>
+      <p className={cn('text-base font-bold', tone === 'dark' ? 'text-ember-500' : 'text-flame-400')}>{eyebrow}</p>
       <h2
         id={titleId}
         className={cn(
-          'font-display text-3xl font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:text-[2.6rem]',
+          'font-display text-[2.1rem] leading-[1.06] sm:text-5xl lg:text-[3.6rem]',
           tone === 'dark' ? 'text-graphite-950' : 'text-white',
         )}
       >
@@ -62,8 +46,8 @@ export function SectionHeading({
       {subtitle ? (
         <p
           className={cn(
-            'text-base leading-relaxed sm:text-[1.05rem]',
-            tone === 'dark' ? 'text-graphite-600' : 'text-graphite-300',
+            'max-w-2xl text-lg leading-relaxed',
+            tone === 'dark' ? 'text-graphite-600' : 'text-white/90',
           )}
         >
           {subtitle}

@@ -6,14 +6,14 @@ export const dynamic = 'force-static';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: COMPANY.legalName,
+    name: COMPANY.name,
     short_name: COMPANY.name,
     description:
       'Instalações de gás, águas e esgotos, remodelações gerais e pinturas com técnicos certificados.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',
-    theme_color: '#101216',
+    theme_color: '#1f2f68',
     lang: 'pt-BR',
     dir: 'ltr',
     categories: ['business', 'construction', 'services'],

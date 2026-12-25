@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useMenosMovimento } from '@/lib/useMenosMovimento';
 import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Send } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
 import { SERVICE_IDS, whatsappHref } from '@/lib/site';
@@ -27,15 +28,15 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
 /** Máscara leve de telefone: mantém dígitos e formata em grupos legíveis. */
 function formatPhone(value: string) {
   const digits = phoneDigits(value).slice(0, 13);
-  if (digits.length <= 2) return digits;
-  if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-  if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
-  return `+${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6, 9)} ${digits.slice(9)}`;
+  const grupos = (d: string) => d.replace(/(\d{3})(?=\d)/g, '$1 ');
+  if (digits.length <= 9) return grupos(digits);
+  // Com indicativo: +351 912 345 678
+  return `+${digits.slice(0, digits.length - 9)} ${grupos(digits.slice(-9))}`;
 }
 
 export function ContactForm() {
   const { t } = useI18n();
-  const reduce = useReducedMotion();
+  const reduce = useMenosMovimento();
   const [values, setValues] = useState<FormState>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
@@ -120,7 +121,7 @@ export function ContactForm() {
 
   const fieldClasses = (field: keyof FormState) =>
     cn(
-      'w-full rounded-2xl border bg-white px-4 py-3.5 text-sm text-graphite-900 shadow-soft outline-none transition-all duration-300 placeholder:text-graphite-400',
+      'w-full rounded-2xl border bg-white px-4 py-3.5 text-base text-graphite-900 outline-none transition-all duration-300 placeholder:text-graphite-600',
       errors[field]
         ? 'border-ember-300 focus:border-ember-500 focus:ring-4 focus:ring-ember-500/10'
         : 'border-graphite-200 hover:border-graphite-300 focus:border-gold-400 focus:ring-4 focus:ring-gold-400/12',
@@ -132,17 +133,17 @@ export function ContactForm() {
         initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
         animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1 }}
         transition={{ duration: 0.45, ease: EASE }}
-        className="flex h-full flex-col items-center justify-center rounded-4xl border border-aqua-200/70 bg-gradient-to-b from-aqua-50/60 to-white p-9 text-center shadow-soft"
+        className="flex h-full flex-col items-center justify-center rounded-4xl border border-aqua-200/70 bg-gradient-to-b from-aqua-50/60 to-white p-9 text-center"
         role="status"
         aria-live="polite"
       >
         <span className="inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-aqua-100 text-aqua-600 ring-1 ring-aqua-200">
           <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
         </span>
-        <h3 className="mt-6 font-display text-xl font-semibold text-graphite-950">
+        <h3 className="mt-6 font-display text-xl  text-graphite-950">
           {t.contact.form.successTitle}
         </h3>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-graphite-600">
+        <p className="mt-3 max-w-md text-base leading-relaxed text-graphite-600">
           {t.contact.form.successText}
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -153,7 +154,7 @@ export function ContactForm() {
             href={whatsappHref()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1fbe5a]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#1fbe5a]"
           >
             <WhatsAppGlyph className="h-4.5 w-4.5" />
             {t.hero.ctaSecondary}
@@ -167,13 +168,13 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-4xl border border-graphite-200/70 bg-white p-7 shadow-soft sm:p-8"
+      className="rounded-4xl border border-graphite-200/70 bg-white p-7 sm:p-8"
       aria-label={t.contact.title}
     >
       <div className="grid gap-5 sm:grid-cols-2">
         {/* Nome */}
         <div className="sm:col-span-2">
-          <label htmlFor="cf-name" className="mb-2 block text-xs font-semibold uppercase tracking-[0.14em] text-graphite-600">
+          <label htmlFor="cf-name" className="mb-2 block text-[0.95rem] font-semibold text-graphite-600">
             {t.contact.form.name} <span className="text-ember-500">*</span>
           </label>
           <input
@@ -195,7 +196,7 @@ export function ContactForm() {
 
         {/* Telefone */}
         <div>
-          <label htmlFor="cf-phone" className="mb-2 block text-xs font-semibold uppercase tracking-[0.14em] text-graphite-600">
+          <label htmlFor="cf-phone" className="mb-2 block text-[0.95rem] font-semibold text-graphite-600">
             {t.contact.form.phone} <span className="text-ember-500">*</span>
           </label>
           <input
@@ -218,7 +219,7 @@ export function ContactForm() {
 
         {/* E-mail */}
         <div>
-          <label htmlFor="cf-email" className="mb-2 block text-xs font-semibold uppercase tracking-[0.14em] text-graphite-600">
+          <label htmlFor="cf-email" className="mb-2 block text-[0.95rem] font-semibold text-graphite-600">
             {t.contact.form.email} <span className="text-ember-500">*</span>
           </label>
           <input
@@ -240,7 +241,7 @@ export function ContactForm() {
 
         {/* Tipo de serviço */}
         <div className="sm:col-span-2">
-          <label htmlFor="cf-treatment" className="mb-2 block text-xs font-semibold uppercase tracking-[0.14em] text-graphite-600">
+          <label htmlFor="cf-treatment" className="mb-2 block text-[0.95rem] font-semibold text-graphite-600">
             {t.contact.form.treatment} <span className="text-ember-500">*</span>
           </label>
           <div className="relative">
@@ -253,7 +254,7 @@ export function ContactForm() {
               aria-invalid={Boolean(errors.treatment)}
               aria-describedby={errors.treatment ? 'cf-treatment-error' : undefined}
               data-field-error={errors.treatment ? 'true' : undefined}
-              className={cn(fieldClasses('treatment'), 'appearance-none pr-11', !values.treatment && 'text-graphite-400')}
+              className={cn(fieldClasses('treatment'), 'appearance-none pr-11', !values.treatment && 'text-graphite-600')}
             >
               <option value="">{t.contact.form.treatmentPlaceholder}</option>
               {serviceOptions.map((option) => (
@@ -263,7 +264,7 @@ export function ContactForm() {
               ))}
             </select>
             <ChevronDown
-              className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-graphite-400"
+              className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-graphite-600"
               aria-hidden="true"
             />
           </div>
@@ -272,7 +273,7 @@ export function ContactForm() {
 
         {/* Mensagem */}
         <div className="sm:col-span-2">
-          <label htmlFor="cf-message" className="mb-2 block text-xs font-semibold uppercase tracking-[0.14em] text-graphite-600">
+          <label htmlFor="cf-message" className="mb-2 block text-[0.95rem] font-semibold text-graphite-600">
             {t.contact.form.message} <span className="text-ember-500">*</span>
           </label>
           <textarea
@@ -292,7 +293,7 @@ export function ContactForm() {
         </div>
       </div>
 
-      <p className="mt-5 text-xs leading-relaxed text-graphite-500">{t.contact.form.consent}</p>
+      <p className="mt-5 text-[0.95rem] leading-relaxed text-graphite-600">{t.contact.form.consent}</p>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         <Button
@@ -329,7 +330,7 @@ export function ContactForm() {
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-5 flex items-start gap-2.5 rounded-2xl border border-ember-200 bg-ember-50 px-4 py-3.5 text-sm text-ember-700"
+            className="mt-5 flex items-start gap-2.5 rounded-2xl border border-ember-200 bg-ember-50 px-4 py-3.5 text-base text-ember-700"
             role="alert"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -353,7 +354,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
-          className="mt-2 flex items-center gap-1.5 text-xs font-medium text-ember-600"
+          className="mt-2 flex items-center gap-1.5 text-[0.95rem] font-medium text-ember-600"
           role="alert"
         >
           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

@@ -16,8 +16,7 @@
     "typecheck": "tsc --noEmit",
     "verify:layout": "node scripts/diagnose2.mjs",
     "verify:i18n": "node scripts/check-lang.mjs",
-    "assets:logo": "python scripts/build_logo_assets.py",
-    "assets:og": "python scripts/build_og_image.py"
+    "assets:logo": "node scripts/gerar-logos.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.15.0",

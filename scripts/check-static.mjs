@@ -57,7 +57,7 @@ await page.screenshot({ path: `${OUT}\\z-estatico.png` });
 await page.close();
 
 // rotas de SEO no servidor estatico
-for (const p of ['/robots.txt', '/sitemap.xml', '/manifest.webmanifest', '/og-image.png', '/brand/lockup-horizontal.png']) {
+for (const p of ['/robots.txt', '/sitemap.xml', '/manifest.webmanifest', '/og-image.png', '/brand/logo.svg']) {
   const r = await ctx.request.get(BASE.replace(/\/$/, '') + p);
   report[`rota ${p}`] = r.status();
 }

@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useMenosMovimento } from '@/lib/useMenosMovimento';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { EASE } from '@/lib/motion';
@@ -29,9 +30,9 @@ const sizes: Record<Size, string> = {
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-gradient-to-b from-graphite-800 to-graphite-900 text-white shadow-card ring-1 ring-black/10 hover:from-graphite-700 hover:to-graphite-800 hover:shadow-lift',
+    'bg-graphite-900 text-white hover:bg-ember-500',
   secondary:
-    'bg-gradient-to-r from-gold-400 to-gold-500 text-graphite-950 shadow-gold hover:from-gold-300 hover:to-gold-400',
+    'bg-ember-500 text-white shadow-gold hover:bg-graphite-900',
   ghost:
     'bg-white text-graphite-700 ring-1 ring-graphite-200 hover:ring-graphite-300 hover:text-graphite-950 shadow-soft',
   outlineLight:
@@ -86,7 +87,7 @@ export function Button({
   ariaLabel,
   ariaBusy,
 }: ButtonProps) {
-  const reduce = useReducedMotion();
+  const reduce = useMenosMovimento();
   return (
     <motion.button
       type={type}
@@ -123,7 +124,7 @@ export function LinkButton({
   external,
   ariaLabel,
 }: LinkButtonProps) {
-  const reduce = useReducedMotion();
+  const reduce = useMenosMovimento();
   return (
     <motion.a
       href={href}

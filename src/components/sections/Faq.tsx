@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { HelpCircle, Minus, Plus, MessageSquare } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useMenosMovimento } from '@/lib/useMenosMovimento';
+import { Minus, Plus } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
 import { FAQ_IDS, whatsappHref } from '@/lib/site';
 import { EASE } from '@/lib/motion';
@@ -15,12 +16,11 @@ import { cn } from '@/lib/utils';
 
 export function Faq() {
   const { t } = useI18n();
-  const reduce = useReducedMotion();
+  const reduce = useMenosMovimento();
   const [open, setOpen] = useState<string | null>(FAQ_IDS[0]);
 
   return (
-    <Section id="faq" className="bg-graphite-50" labelledBy="faq-title">
-      <div aria-hidden="true" className="bg-technical-grid" />
+    <Section id="faq" className="bg-aqua-100" labelledBy="faq-title">
       <Container size="wide" className="relative">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Coluna de apoio */}
@@ -33,14 +33,11 @@ export function Faq() {
               titleId="faq-title"
               className="max-w-md"
             />
-            <div className="mt-8 rounded-4xl border border-graphite-200/70 bg-white p-6 shadow-soft">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gold-50 text-gold-600 ring-1 ring-gold-200/70">
-                <HelpCircle className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <p className="mt-4 font-display text-base font-semibold text-graphite-950">
+            <div className="mt-8 rounded-4xl bg-white p-7">
+              <p className="font-display text-2xl text-graphite-950">
                 {t.faq.stillDoubts}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-graphite-500">{t.contact.infoText}</p>
+              <p className="mt-2 text-base leading-relaxed text-graphite-600">{t.contact.infoText}</p>
               <LinkButton
                 href={whatsappHref()}
                 external
@@ -57,7 +54,7 @@ export function Faq() {
           {/* Acordeão */}
           <div className="lg:col-span-8">
             <RevealGroup as="ul" className="grid gap-3" staggerChildren={0.05}>
-              {FAQ_IDS.map((id, index) => {
+              {FAQ_IDS.map((id) => {
                 const faq = t.faq.items[id];
                 const isOpen = open === id;
                 return (
@@ -65,10 +62,8 @@ export function Faq() {
                     as="li"
                     key={id}
                     className={cn(
-                      'overflow-hidden rounded-3xl border bg-white transition-colors duration-300',
-                      isOpen
-                        ? 'border-gold-200 shadow-card'
-                        : 'border-graphite-200/70 shadow-soft hover:border-graphite-300/80',
+                      'overflow-hidden rounded-3xl transition-colors duration-300',
+                      isOpen ? 'bg-graphite-900 text-white' : 'bg-white text-graphite-900 hover:bg-canvas-soft',
                     )}
                   >
                     <h3>
@@ -82,31 +77,17 @@ export function Faq() {
                       >
                         <span className="flex items-start gap-4">
                           <span
-                            className={cn(
-                              'mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-2xs font-bold transition-colors duration-300',
-                              isOpen
-                                ? 'bg-gold-400 text-graphite-950'
-                                : 'bg-graphite-100 text-graphite-500',
-                            )}
-                            aria-hidden="true"
-                          >
-                            {String(index + 1).padStart(2, '0')}
-                          </span>
-                          <span
-                            className={cn(
-                              'font-display text-[1.02rem] font-semibold leading-snug transition-colors duration-300',
-                              isOpen ? 'text-graphite-950' : 'text-graphite-800',
-                            )}
+                            className="font-display text-xl leading-snug sm:text-[1.4rem]"
                           >
                             {faq.question}
                           </span>
                         </span>
                         <span
                           className={cn(
-                            'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-all duration-300',
+                            'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300',
                             isOpen
-                              ? 'border-gold-300 bg-gold-50 text-gold-600'
-                              : 'border-graphite-200 text-graphite-500',
+                              ? 'bg-flame-400 text-graphite-900'
+                              : 'bg-graphite-900 text-white',
                           )}
                           aria-hidden="true"
                         >
@@ -127,7 +108,7 @@ export function Faq() {
                           transition={{ duration: 0.34, ease: EASE }}
                           className="overflow-hidden"
                         >
-                          <p className="px-6 pb-6 pl-[4.25rem] text-sm leading-relaxed text-graphite-600">
+                          <p className="max-w-3xl px-6 pb-7 text-lg leading-relaxed text-graphite-100">
                             {faq.answer}
                           </p>
                         </motion.div>
@@ -138,10 +119,6 @@ export function Faq() {
               })}
             </RevealGroup>
 
-            <p className="mt-6 inline-flex items-center gap-2 text-xs text-graphite-500">
-              <MessageSquare className="h-3.5 w-3.5 text-gold-500" aria-hidden="true" />
-              {t.contact.form.consent}
-            </p>
           </div>
         </div>
       </Container>

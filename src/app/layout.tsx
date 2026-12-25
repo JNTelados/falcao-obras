@@ -1,26 +1,24 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Alfa_Slab_One, Barlow } from 'next/font/google';
 import { pt } from '@/i18n/dictionaries';
 import { COMPANY } from '@/lib/site';
 import { Providers } from './providers';
 import { StructuredData } from '@/components/seo/StructuredData';
 import './globals.css';
 
-const inter = Inter({
+const texto = Barlow({
   subsets: ['latin', 'latin-ext'],
   display: 'swap',
-  variable: '--font-inter',
-  preload: true,
-  adjustFontFallback: true,
+  weight: ['400', '500', '600', '700'],
+  variable: '--fonte-texto',
 });
 
-const jakarta = Plus_Jakarta_Sans({
+/** Serifada pesada, da mesma família visual das letras da logo. */
+const titulo = Alfa_Slab_One({
   subsets: ['latin', 'latin-ext'],
   display: 'swap',
-  weight: ['600', '700'],
-  variable: '--font-display',
-  preload: true,
-  adjustFontFallback: true,
+  weight: '400',
+  variable: '--fonte-titulo',
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? COMPANY.siteUrl;
@@ -29,11 +27,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: pt.meta.title,
-    template: `%s | ${COMPANY.legalName}`,
+    template: `%s | ${COMPANY.name}`,
   },
   description: pt.meta.description,
   keywords: pt.meta.keywords,
-  applicationName: COMPANY.legalName,
+  applicationName: COMPANY.name,
   authors: [{ name: COMPANY.legalName, url: siteUrl }],
   creator: COMPANY.legalName,
   publisher: COMPANY.legalName,
@@ -50,7 +48,7 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     alternateLocale: ['en_US'],
     url: siteUrl,
-    siteName: COMPANY.legalName,
+    siteName: COMPANY.name,
     title: pt.meta.title,
     description: pt.meta.description,
     images: [
@@ -58,7 +56,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: `${COMPANY.legalName} — ${COMPANY.tagline}`,
+        alt: `${COMPANY.name} — ${COMPANY.tagline}`,
       },
     ],
   },
@@ -87,15 +85,17 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#101216' },
+    { media: '(prefers-color-scheme: dark)', color: '#1f2f68' },
   ],
   colorScheme: 'light',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${texto.variable} ${titulo.variable}`} suppressHydrationWarning>
       <head>
+        {/* Marca que há JavaScript antes da primeira pintura: sem ele, nada fica escondido */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <StructuredData />
       </head>
       <body className="min-h-screen bg-white">

@@ -85,6 +85,32 @@ export interface Dictionary {
     cardText: string;
     stats: { value: string; label: string }[];
   };
+  palco: {
+    hero: [string, string];
+    heroSub: string;
+    comodos: Record<'cozinha' | 'banho' | 'obra' | 'sala', { titulo: [string, string]; texto: string }>;
+    casa: [string, string];
+    casaTexto: string;
+    pular: string;
+  };
+  pedido: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    guia: string;
+    vazio: string;
+    zona: string;
+    zonaOutra: string;
+    consultar: string;
+    deslocacao: string;
+    nota: string;
+    fechar: string;
+    prontoTitulo: string;
+    prontoTexto: string;
+    enviar: string;
+    refazer: string;
+    mensagem: string;
+  };
   about: {
     eyebrow: string;
     title: string;
@@ -224,7 +250,7 @@ export interface Dictionary {
 
 export const pt: Dictionary = {
   meta: {
-    title: 'Falcão Obras & Remodelações | Gás, Águas, Esgotos e Pinturas',
+    title: 'Falcão Gás | Gás, Águas, Esgotos, Remodelações e Pinturas',
     description:
       'Empresa especializada em instalações de gás, águas e esgotos, remodelações gerais e pinturas. Técnicos certificados, orçamento transparente e garantia por escrito. Peça o seu orçamento gratuito.',
     keywords: [
@@ -235,7 +261,7 @@ export const pt: Dictionary = {
       'pinturas',
       'orçamento de obra',
       'técnico certificado',
-      'Falcão Obras',
+      'Falcão Gás',
     ],
   },
   nav: {
@@ -275,11 +301,54 @@ export const pt: Dictionary = {
       { value: '24h', label: 'resposta de emergência' },
     ],
   },
+  palco: {
+    hero: ['Olho de', 'falcão,'],
+    heroSub: 'mão de profissional.',
+    comodos: {
+      cozinha: {
+        titulo: ['Gás sem', 'susto.'],
+        texto: 'Instalação, conversão e teste de estanqueidade, com certificado assinado por quem não fez a obra.',
+      },
+      banho: {
+        titulo: ['Água sem', 'fuga.'],
+        texto: 'Achamos o vazamento sem quebra-quebra e trocamos só o que precisa ser trocado.',
+      },
+      obra: {
+        titulo: ['Obra sem', 'surpresa.'],
+        texto: 'Cronograma por etapa e preço fechado, discriminado item por item.',
+      },
+      sala: {
+        titulo: ['Pintura sem', 'borrão.'],
+        texto: 'Preparação de superfícies, proteção de pisos e limpeza final incluídas.',
+      },
+    },
+    casa: ['A casa inteira.', 'Uma só equipe.'],
+    casaTexto: 'Gás, águas, esgotos, remodelações e pinturas em Almada, Setúbal e Lisboa.',
+    pular: 'Ir para os serviços',
+  },
+  pedido: {
+    eyebrow: 'Monte o seu pedido',
+    title: 'O que levamos na caixa?',
+    subtitle: 'Escolha os serviços. Cada um cai na caixa de ferramentas; no fim, o pedido segue pronto para o WhatsApp.',
+    guia: 'Guia de serviço',
+    vazio: 'A caixa está vazia. Toque em um serviço para começar.',
+    zona: 'Onde é a obra?',
+    zonaOutra: 'Outra zona',
+    consultar: 'Consulte-nos',
+    deslocacao: 'Deslocação',
+    nota: 'O orçamento é gratuito. A deslocação é descontada do valor final se o serviço for aprovado.',
+    fechar: 'Fechar a caixa',
+    prontoTitulo: 'Prontinho, caixa fechada.',
+    prontoTexto: 'Falta só enviar. A mensagem já vai escrita com o seu pedido.',
+    enviar: 'Enviar no WhatsApp',
+    refazer: 'Abrir e mudar',
+    mensagem: 'Olá Falcão! Montei este pedido no site:',
+  },
   about: {
     eyebrow: 'Sobre a empresa',
     title: 'Uma equipe completa para cuidar de toda a sua casa',
     lead:
-      'A Falcão Obras & Remodelações nasceu em 2009 com uma ideia simples: reunir num só time os serviços que uma casa precisa, sem que o cliente tenha de coordenar cinco empresas diferentes.',
+      'A Falcão nasceu em 2009 com uma ideia simples: reunir num só time os serviços que uma casa precisa, sem que o cliente tenha de coordenar cinco empresas diferentes.',
     body: [
       'Começamos pelas instalações de gás e crescemos lado a lado com os nossos clientes. Hoje executamos desde a substituição de um esquentador até remodelações completas, sempre com projeto técnico, materiais de qualidade e responsável de obra dedicado.',
       'Trabalhamos com equipamentos de detecção de fugas, câmeras de inspeção de tubagem e testes de estanqueidade documentados. Cada intervenção termina com relatório, fotos e garantia por escrito — porque confiança se prova com transparência.',
@@ -302,7 +371,7 @@ export const pt: Dictionary = {
         text: 'Até 5 anos de garantia nas instalações e 2 anos nos acabamentos, com assistência sem burocracia.',
       },
     ],
-    signature: 'Equipe Falcão Obras & Remodelações',
+    signature: 'Equipe Falcão Gás',
     badgeYears: '17',
     badgeYearsLabel: 'anos de obra',
   },
@@ -450,7 +519,7 @@ export const pt: Dictionary = {
   },
   testimonials: {
     eyebrow: 'Depoimentos',
-    title: 'Quem já confiou na Falcão Obras',
+    title: 'Quem já confiou na Falcão',
     subtitle: 'Avaliações reais de clientes residenciais, condomínios e comércios atendidos nos últimos anos.',
     items: {
       joana: {
@@ -545,7 +614,7 @@ export const pt: Dictionary = {
       { region: 'Setúbal', fee: '35 €' },
     ],
     directions: 'Abrir no Google Maps',
-    mapTitle: 'Mapa com a localização da Falcão Obras & Remodelações',
+    mapTitle: 'Mapa com a localização da Falcão Gás',
     weekdays: 'Segunda a Sexta',
     saturday: 'Sábado',
     sunday: 'Domingo',
@@ -607,7 +676,7 @@ export const pt: Dictionary = {
       name: 'Nome completo',
       namePlaceholder: 'Como podemos chamá-lo?',
       phone: 'Telefone',
-      phonePlaceholder: '(11) 90000-0000',
+      phonePlaceholder: '912 345 678',
       email: 'E-mail',
       emailPlaceholder: 'voce@email.com',
       treatment: 'Serviço desejado',
@@ -627,7 +696,7 @@ export const pt: Dictionary = {
       errorText: 'Verifique os campos destacados e tente novamente. Se preferir, fale conosco pelo WhatsApp.',
       errors: {
         name: 'Informe o seu nome completo (mínimo 3 caracteres).',
-        phone: 'Informe um telefone válido com DDD, apenas números.',
+        phone: 'Informe um telefone válido, com 9 dígitos.',
         email: 'Informe um e-mail válido, por exemplo: nome@email.com.',
         treatment: 'Selecione o serviço que você precisa.',
         message: 'Descreva brevemente o serviço (mínimo 10 caracteres).',
@@ -718,6 +787,49 @@ export const en: Dictionary = {
       { value: '4.9★', label: 'customer rating' },
       { value: '24h', label: 'emergency response' },
     ],
+  },
+  palco: {
+    hero: ['Hawk', 'eye,'],
+    heroSub: 'craftsman hands.',
+    comodos: {
+      cozinha: {
+        titulo: ['Gas without', 'worry.'],
+        texto: 'Installation, conversion and leak testing, certified by someone who did not do the work.',
+      },
+      banho: {
+        titulo: ['Water without', 'leaks.'],
+        texto: 'We find the leak without tearing walls apart and replace only what needs replacing.',
+      },
+      obra: {
+        titulo: ['Works without', 'surprises.'],
+        texto: 'A schedule for every stage and a fixed price, itemised line by line.',
+      },
+      sala: {
+        titulo: ['Paint without', 'smudges.'],
+        texto: 'Surface preparation, floor protection and final cleaning included.',
+      },
+    },
+    casa: ['The whole house.', 'One single team.'],
+    casaTexto: 'Gas, water, drainage, renovations and painting in Almada, Setúbal and Lisbon.',
+    pular: 'Skip to services',
+  },
+  pedido: {
+    eyebrow: 'Build your request',
+    title: 'What goes in the box?',
+    subtitle: 'Pick the services. Each one drops into the toolbox; at the end your request is ready to send on WhatsApp.',
+    guia: 'Work order',
+    vazio: 'The box is empty. Tap a service to start.',
+    zona: 'Where is the job?',
+    zonaOutra: 'Another area',
+    consultar: 'Ask us',
+    deslocacao: 'Call-out',
+    nota: 'The estimate is free. The call-out fee is deducted from the final price if you approve the work.',
+    fechar: 'Close the box',
+    prontoTitulo: 'All set, box closed.',
+    prontoTexto: 'Just send it. The message is already written with your request.',
+    enviar: 'Send on WhatsApp',
+    refazer: 'Open and change',
+    mensagem: 'Hi Falcão! I built this request on the website:',
   },
   about: {
     eyebrow: 'About the company',
@@ -894,7 +1006,7 @@ export const en: Dictionary = {
   },
   testimonials: {
     eyebrow: 'Reviews',
-    title: 'Clients who trusted Falcão Obras',
+    title: 'Clients who trusted Falcão',
     subtitle: 'Verified reviews from residential clients, condominiums and businesses served in recent years.',
     items: {
       joana: {
@@ -1052,7 +1164,7 @@ export const en: Dictionary = {
       name: 'Full name',
       namePlaceholder: 'What should we call you?',
       phone: 'Phone',
-      phonePlaceholder: '(11) 90000-0000',
+      phonePlaceholder: '912 345 678',
       email: 'Email',
       emailPlaceholder: 'you@email.com',
       treatment: 'Service needed',

@@ -1,0 +1,675 @@
+/* ---------- falcão ---------- */
+.asa {
+  transform-origin: 0 0;
+}
+.bater .asa {
+  animation: bater 1.15s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes bater {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: skewX(6deg) scaleY(-0.5);
+  }
+}
+
+/* ---------- palco ---------- */
+.palco {
+  --ar: 58; /* altura da ilustração, em % da tela */
+  --e: calc(var(--ar) * 1cqh / 560); /* 1 unidade do desenho */
+  --gx: clamp(84px, 13cqw, 210px);
+  --gy: 17cqh;
+  --casca: clamp(34px, 5cqw, 80px);
+  --telhado: 66cqh;
+  position: relative;
+  height: 780vh;
+}
+.palco-tela {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  container-type: size;
+  background: #fffdf8;
+  isolation: isolate;
+}
+.palco-tela > * {
+  position: absolute;
+}
+.fx {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* letreiros: enchem a largura da tela em qualquer idioma */
+.letreiro {
+  display: block;
+  font-family: var(--fonte-titulo), Rockwell, Georgia, serif;
+  font-size: min(calc(91cqw / (var(--n1) * 0.69)), 21cqh);
+  line-height: 1;
+  white-space: nowrap;
+}
+.mascara {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.14em 0.03em 0.12em;
+  margin: -0.14em -0.03em -0.12em;
+  vertical-align: top;
+}
+.letreiro .mascara + .mascara {
+  margin-left: 0.24em;
+}
+.mascara > span {
+  display: inline-block;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mascara + .mascara > span {
+  transition-delay: 0.09s;
+}
+
+/* ---------- abertura ---------- */
+.hero-titulo {
+  inset: 0;
+  padding: clamp(92px, 13cqh, 150px) 4.5cqw 0;
+  color: #1f2f68;
+  pointer-events: none;
+}
+.letreiro-hero {
+  font-size: min(calc(86cqw / (var(--n2) * 0.69)), 24cqh);
+  line-height: 0.96;
+}
+.letreiro-hero .mascara {
+  display: table;
+  margin-left: 0 !important;
+}
+.letreiro-hero .mascara + .mascara {
+  color: #d0231f;
+}
+.hero-sub {
+  margin-top: 0.12em;
+  font-size: min(5.6cqw, 7.6cqh);
+  line-height: 1.1;
+}
+.hero-base {
+  inset: auto 0 0;
+  padding: 0 4.5cqw clamp(20px, 4cqh, 44px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.hero-texto > p {
+  max-width: 40ch;
+  color: #34416f;
+  font-size: clamp(1rem, 2.1cqh, 1.15rem);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.hero-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.hero-pular {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin-right: 84px;
+  padding: 12px 20px;
+  border-radius: 99px;
+  background: #1f2f68;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background 0.25s;
+}
+.hero-pular:hover {
+  background: #d0231f;
+}
+.falcao-ator {
+  left: 50%;
+  top: 50%;
+  width: 46cqw;
+  pointer-events: none;
+}
+.falcao-ator svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.falcao-tracado {
+  opacity: 0;
+}
+
+/* só quando há JavaScript é que algo começa escondido */
+.js .palco:not(.pronto) .falcao-ator,
+.js .palco:not(.pronto) .hero-base {
+  opacity: 0;
+}
+.js .palco .hero-titulo .mascara > span {
+  transform: translateY(125%);
+}
+.js .palco.pronto .hero-titulo .mascara > span {
+  animation: sobe 0.85s 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.js .palco.pronto .hero-titulo .mascara + .mascara > span {
+  animation-delay: 1.25s;
+}
+.js .palco.pronto .hero-titulo .hero-sub > span {
+  animation-delay: 1.45s;
+}
+@keyframes sobe {
+  to {
+    transform: none;
+  }
+}
+.palco.pronto .hero-base > * {
+  animation: surge 0.7s 1.6s both;
+}
+@keyframes surge {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.palco.pronto .falcao-tracado {
+  opacity: 1;
+  stroke-dasharray: 1;
+  animation:
+    traca 0.85s cubic-bezier(0.6, 0, 0.3, 1) both,
+    some 0.25s 0.85s forwards;
+}
+.palco.pronto .falcao-cheio {
+  animation: aparece 0.4s 0.62s both;
+}
+@keyframes traca {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes some {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+.palco.sem-abertura *,
+.palco.sem-abertura .mascara > span {
+  animation-delay: 0s !important;
+  animation-duration: 0.01s !important;
+}
+
+/* ---------- a casa ---------- */
+.mundo-recorte {
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% var(--ly, 84%), #fcbf1d 0 var(--lr, 56cqh), #16224f calc(var(--lr, 56cqh) + 1px));
+  clip-path: circle(0 at 70% 45%);
+}
+.mundo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100cqw;
+  height: 100cqh;
+  transform-origin: 0 0;
+  will-change: transform;
+  --longe: 0;
+}
+.mundo > * {
+  position: absolute;
+}
+.comodo {
+  width: 100cqw;
+  height: 100cqh;
+  overflow: hidden;
+  text-align: center;
+}
+.c-cozinha {
+  left: 0;
+  top: 0;
+  background: #fcbf1d;
+  color: #1f2f68;
+}
+.c-banho {
+  left: calc(100cqw + var(--gx));
+  top: 0;
+  background: #2f69dc;
+  color: #fff;
+}
+.c-obra {
+  left: calc(100cqw + var(--gx));
+  top: calc(100cqh + var(--gy));
+  background: #d0231f;
+  color: #fff;
+}
+.c-sala {
+  left: 0;
+  top: calc(100cqh + var(--gy));
+  background: #1f2f68;
+  color: #fff;
+}
+.comodo .letreiro {
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(96px, 14.5cqh, 150px);
+  opacity: calc(1 - var(--longe));
+}
+.comodo-texto {
+  position: relative;
+  z-index: 2;
+  max-width: 46ch;
+  margin: 1.6cqh auto 0;
+  padding: 0 20px;
+  font-size: clamp(1rem, 2.3cqh, 1.25rem);
+  line-height: 1.4;
+  font-weight: 600;
+  opacity: calc(1 - var(--longe));
+}
+.js .comodo > .comodo-texto {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s 0.25s,
+    transform 0.6s 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.js .comodo.ligada > .comodo-texto {
+  opacity: calc(1 - var(--longe));
+  transform: none;
+}
+.js .comodo .mascara > span,
+.js .palco-final .mascara > span {
+  transform: translateY(125%);
+}
+.js .comodo.ligada .mascara > span,
+.js .palco-final.ligada .mascara > span {
+  transform: none;
+}
+.comodo-arte {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: calc(var(--ar) * 1cqh);
+  width: calc(var(--e) * 1400);
+  max-width: none;
+  transform: translateX(-50%);
+}
+.comodo-arte [data-fogo] {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.comodo-arte [data-ponteiro] {
+  transform-origin: 0 -18px;
+}
+.comodo-arte [data-remendo],
+.comodo-arte [data-pato] {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+}
+.comodo-arte [data-fuga] {
+  stroke-dasharray: 9 11;
+}
+
+/* pintura */
+.sala-tinta {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: #f28a24;
+  color: #1f2f68;
+  clip-path: inset(0 0 0 100%);
+}
+.sala-rolo {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  width: clamp(48px, 7.5cqw, 110px);
+  height: 34.5cqh;
+}
+.sala-rolo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #c9601a, #f79a22 28%, #ffc46b 44%, #f28a24 62%, #b9510f);
+}
+.sala-rolo::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 85%;
+  height: 50%;
+  border: 9px solid #b9c1da;
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 12px 0 0;
+}
+.sala-rolo i {
+  position: absolute;
+  left: 116%;
+  top: 46%;
+  width: 26px;
+  height: 46%;
+  border-radius: 13px;
+  background: linear-gradient(90deg, #8f1718, #d0231f 45%, #8f1718);
+}
+
+/* estrutura */
+.casca {
+  left: calc(var(--casca) * -1);
+  top: calc(var(--casca) * -1);
+  width: calc(200cqw + var(--gx) + var(--casca) * 2);
+  height: calc(200cqh + var(--gy) + var(--casca) * 2);
+  background: #fff7e8;
+  z-index: -1;
+}
+.telhado {
+  left: calc(var(--casca) * -2.6);
+  width: calc(200cqw + var(--gx) + var(--casca) * 5.2);
+  top: calc(var(--telhado) * -1);
+  height: var(--telhado);
+  z-index: -1;
+}
+.telhado i {
+  position: absolute;
+  display: block;
+}
+.telhas {
+  inset: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 5cqh, rgba(0, 0, 0, 0.16) 5cqh 5.8cqh),
+    #d0231f;
+}
+.frontao {
+  left: 16%;
+  right: 16%;
+  bottom: 0;
+  top: 33%;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: #fff7e8;
+}
+.oculo {
+  left: 50%;
+  bottom: 9%;
+  width: 17cqh;
+  height: 17cqh;
+  margin-left: -8.5cqh;
+  border-radius: 50%;
+  background: #fcbf1d;
+  border: 2.4cqh solid #1f2f68;
+}
+.chamine {
+  left: 73%;
+  top: 18%;
+  width: 4.5%;
+  height: 50%;
+  background: linear-gradient(#1f2f68 0 14%, #8f1718 14%);
+}
+.parede-v {
+  left: 100cqw;
+  top: 0;
+  width: var(--gx);
+  height: calc(200cqh + var(--gy));
+}
+.parede-v,
+.laje {
+  background-color: #7c3013;
+  background-image:
+    linear-gradient(90deg, #7c3013 5px, transparent 5px),
+    linear-gradient(90deg, transparent 50%, #7c3013 50%, #7c3013 calc(50% + 5px), transparent calc(50% + 5px)),
+    repeating-linear-gradient(0deg, #7c3013 0 5px, #b5532b 5px 40px);
+  background-size:
+    84px 80px,
+    84px 80px,
+    auto;
+  background-position:
+    0 0,
+    0 40px,
+    0 0;
+}
+.parede-v {
+  box-shadow:
+    inset 14px 0 #fff7e8,
+    inset -14px 0 #fff7e8;
+}
+.laje {
+  left: 0;
+  top: 100cqh;
+  width: calc(200cqw + var(--gx));
+  height: var(--gy);
+  box-shadow:
+    inset 0 16px #4a567f,
+    inset 0 -14px #fff7e8;
+}
+.cano,
+.cano-v {
+  position: absolute;
+  display: block;
+  --cor: #c9672b;
+}
+.cano {
+  left: 0;
+  right: 0;
+  height: calc(var(--e) * 12);
+  margin-top: calc(var(--e) * -6);
+  background: linear-gradient(transparent 14%, rgba(255, 255, 255, 0.4) 14% 40%, transparent 40%) var(--cor);
+}
+.cano.cobre {
+  top: calc(100cqh - var(--e) * 290);
+}
+.cano.fria {
+  --cor: #2f69dc;
+  top: calc(100cqh - var(--e) * 268);
+}
+.cano.agua-obra {
+  --cor: #2f69dc;
+  top: calc(200cqh + var(--gy) - var(--e) * 420);
+}
+.cano.esgoto {
+  --cor: #8b96b8;
+  top: calc(200cqh + var(--gy) - var(--e) * 330);
+}
+.cano-v {
+  top: 0;
+  bottom: 0;
+  width: calc(var(--e) * 18);
+  margin-left: calc(var(--e) * -9);
+  background: linear-gradient(90deg, transparent 16%, rgba(255, 255, 255, 0.4) 16% 40%, transparent 40%) var(--cor);
+}
+.cano-v.esgoto {
+  --cor: #8b96b8;
+  left: calc(150cqw + var(--gx) + var(--e) * 178);
+}
+.cano-v.gas {
+  --cor: #f28a24;
+  left: calc(150cqw + var(--gx) + var(--e) * 60);
+}
+.terra {
+  left: -400cqw;
+  width: 1000cqw;
+  top: calc(200cqh + var(--gy) + var(--casca));
+  height: 400cqh;
+  background: linear-gradient(#2c8a5f 0 5cqh, #0f1939 5cqh);
+}
+
+/* final */
+.palco-final {
+  inset: 0 0 auto;
+  padding-top: clamp(88px, 12cqh, 130px);
+  text-align: center;
+  color: #fff;
+  pointer-events: none;
+}
+.palco-final .letreiro {
+  font-size: min(calc(90cqw / (var(--n1) * 0.67)), 13cqh);
+}
+.palco-final .mascara + .mascara {
+  color: #fcbf1d;
+}
+
+/* ---------- celular em pé ---------- */
+@media (max-aspect-ratio: 85/100) {
+  .palco {
+    --lr: 47cqw;
+    --ly: 66%;
+    --ar: 50;
+    --telhado: 40cqh;
+    height: 700vh;
+  }
+  .letreiro {
+    font-size: min(calc(90cqw / (var(--n2) * 0.7)), 13cqh);
+  }
+  .letreiro .mascara {
+    display: table;
+    margin-inline: auto !important;
+  }
+  .comodo .letreiro {
+    padding-top: 92px;
+  }
+  .hero-titulo {
+    padding-top: 92px;
+  }
+  .letreiro-hero {
+    font-size: min(calc(88cqw / (var(--n2) * 0.7)), 17cqh);
+  }
+  .letreiro-hero .mascara {
+    margin-left: 0 !important;
+  }
+  .hero-sub {
+    font-size: min(7.6cqw, 5.4cqh);
+  }
+  .hero-base {
+    padding-bottom: 18px;
+  }
+  .hero-pular {
+    display: none;
+  }
+  .palco-final .letreiro {
+    font-size: min(calc(92cqw / (var(--n2) * 0.7)), 9cqh);
+  }
+}
+
+/* ---------- menos movimento: tudo empilhado e parado ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .palco,
+  .palco-tela {
+    height: auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .palco-tela {
+    container-type: inline-size;
+    --ar: 0;
+  }
+  .palco {
+    --e: 0.62px;
+  }
+  .palco-tela > *,
+  .mundo,
+  .mundo > * {
+    position: relative;
+    inset: auto;
+  }
+  .palco-tela {
+    display: flex;
+    flex-direction: column;
+  }
+  .fx,
+  .parede-v,
+  .laje,
+  .terra,
+  .telhado,
+  .casca,
+  .sala-tinta,
+  .sala-rolo,
+  .hero-pular {
+    display: none !important;
+  }
+  .hero-titulo {
+    order: 1;
+    padding: 120px 5vw 0;
+  }
+  .letreiro,
+  .letreiro-hero,
+  .palco-final .letreiro {
+    font-size: clamp(2.2rem, 7vw, 5.5rem);
+    white-space: normal;
+  }
+  .falcao-ator {
+    order: 2;
+    left: auto;
+    top: auto;
+    width: min(70vw, 460px);
+    margin: 24px auto;
+  }
+  .hero-base {
+    order: 3;
+    padding: 0 5vw 48px;
+  }
+  .mundo-recorte {
+    order: 4;
+    clip-path: none;
+    background: none;
+  }
+  .mundo {
+    width: auto;
+    height: auto;
+    display: grid;
+  }
+  .comodo {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    padding: 56px 0 0;
+  }
+  .comodo .letreiro {
+    padding-top: 0;
+  }
+  .comodo-arte {
+    position: relative;
+    left: 50%;
+    display: block;
+    height: 347px;
+    width: 868px;
+    margin-top: 32px;
+  }
+  .comodo-arte [data-fuga] {
+    display: none;
+  }
+  .palco-final {
+    order: 5;
+    background: #1f2f68;
+    padding: 56px 5vw;
+  }
+  .js .comodo > .comodo-texto,
+  .js .palco:not(.pronto) .falcao-ator,
+  .js .palco:not(.pronto) .hero-base {
+    opacity: 1;
+    transform: none;
+  }
+  .js .palco .mascara > span {
+    transform: none !important;
+  }
+}
+
+.c-sala .comodo-arte {
+  z-index: 5;
+}
