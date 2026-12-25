@@ -1,6 +1,6 @@
 name: Publicar site na Netlify
 
-# Corre a cada push na branch main:
+# Quando disparado a mao:
 #   1. instala as dependencias
 #   2. compila o site (exportacao estatica para a pasta out/)
 #   3. publica a pasta out/ na Netlify
@@ -8,10 +8,10 @@ name: Publicar site na Netlify
 # Assim o que fica no ar e sempre exactamente o codigo deste repositorio.
 # O token da Netlify fica guardado como segredo encriptado (Settings > Secrets).
 
+# Desligado do push: a hospedagem le o repositorio e publica sozinha.
+# Fica so o disparo manual, como reserva (precisa de um NETLIFY_AUTH_TOKEN valido).
 on:
-  push:
-    branches: [main]
-  workflow_dispatch: # permite disparar a mao no separador Actions
+  workflow_dispatch:
 
 jobs:
   publicar:
