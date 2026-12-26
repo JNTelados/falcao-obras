@@ -15,7 +15,7 @@ pnpm install
 pnpm dev             # http://localhost:3210
 pnpm build           # build de produção
 pnpm start           # serve o build em http://localhost:3210
-pnpm build:static    # gera a pasta out/ pronta a publicar (Netlify, Vercel, Pages)
+pnpm build:static    # gera a pasta out/ pronta a publicar (no ar pelo Cloudflare Pages)
 pnpm typecheck       # verificação de tipos
 ```
 

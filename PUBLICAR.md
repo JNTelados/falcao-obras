@@ -1,5 +1,8 @@
 # Publicar o site no ar — guia em português
 
+> **Guia antigo.** Desde 26/12/2026 o site está no Cloudflare: ver [CLOUDFLARE.md](CLOUDFLARE.md).
+> Não siga os passos abaixo no domínio atual: eles são da Netlify.
+
 Este guia tem tudo o que precisa para colocar o site online, **sem pagar nada**.
 Pode fazer isto agora ou mais tarde: nada aqui "expira".
 

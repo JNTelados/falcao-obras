@@ -1,5 +1,8 @@
 # Ligar o domínio `falcaoobras.pt` ao site
 
+> **Guia antigo.** Desde 26/12/2026 o site está no Cloudflare: ver [CLOUDFLARE.md](CLOUDFLARE.md).
+> Não siga os passos abaixo no domínio atual: eles são da Netlify.
+
 Guia rápido e específico para o seu caso (**domínio na one.com** + site na Netlify).
 
 ---
