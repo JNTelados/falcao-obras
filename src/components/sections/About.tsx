@@ -2,7 +2,7 @@
 
 import { useI18n } from '@/i18n/I18nProvider';
 import { Container, Section } from '@/components/ui/Container';
-import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
+import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
 export function About() {
@@ -28,15 +28,6 @@ export function About() {
             ))}
           </Reveal>
         </div>
-
-        <RevealGroup className="mt-14 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
-          {t.about.highlights.map((h) => (
-            <RevealItem key={h.title} className="border-t border-graphite-200 pt-5">
-              <h3 className="text-lg leading-tight text-graphite-900">{h.title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-graphite-600">{h.text}</p>
-            </RevealItem>
-          ))}
-        </RevealGroup>
       </Container>
     </Section>
   );

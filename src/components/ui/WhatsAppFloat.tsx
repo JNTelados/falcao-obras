@@ -34,7 +34,7 @@ export function WhatsAppFloat() {
       aria-label={t.whatsappFloat.label}
       title={t.whatsappFloat.label}
       className={cn(
-        'fixed bottom-5 right-4 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-card transition duration-300 hover:bg-[#1fbe5a] sm:bottom-6 sm:right-6',
+        'fixed bottom-[4.75rem] right-4 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-card transition duration-300 hover:bg-[#1fbe5a] sm:right-6',
         !visivel && 'invisible translate-y-3 opacity-0',
       )}
     >

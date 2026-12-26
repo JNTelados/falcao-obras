@@ -215,9 +215,9 @@
   place-items: center;
   border-radius: 14px 14px 22px 22px;
   background:
-    linear-gradient(#0000 0 78%, rgba(0, 0, 0, 0.16) 78%),
-    linear-gradient(90deg, #f2554c 0 3%, #d0231f 3% 95%, #a81a18 95%);
-  box-shadow: 0 34px 40px -26px rgba(0, 0, 0, 0.6);
+    linear-gradient(#0000 0 82%, rgba(0, 0, 0, 0.1) 82%),
+    #d0231f;
+  box-shadow: 0 30px 36px -28px rgba(31, 47, 104, 0.45);
 }
 .caixa-frente::before,
 .caixa-frente::after {

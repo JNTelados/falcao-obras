@@ -33,7 +33,7 @@ export function SectionHeading({
         className,
       )}
     >
-      <p className={cn('text-base font-bold', tone === 'dark' ? 'text-ember-500' : 'text-flame-400')}>{eyebrow}</p>
+      <p className={cn('text-base font-semibold', tone === 'dark' ? 'text-graphite-600' : 'text-flame-400')}>{eyebrow}</p>
       <h2
         id={titleId}
         className={cn(

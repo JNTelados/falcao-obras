@@ -95,7 +95,7 @@ export function iniciarPalco(raiz: HTMLElement): () => void {
     borda = -$('.casca').offsetLeft;
     telhado = $('.telhado').offsetHeight;
     u = (parseFloat(getComputedStyle(artes[0]).height) || H * 0.58) / 560;
-    base = retrato ? W * 0.98 : Math.min(W * 0.46, H * 0.86);
+    base = retrato ? W * 0.98 : Math.min(W * 0.4, H * 0.76);
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = W * dpr;
     canvas.height = H * dpr;
@@ -107,7 +107,7 @@ export function iniciarPalco(raiz: HTMLElement): () => void {
   };
 
   const heroPos = (): [number, number, number, number] =>
-    retrato ? [0, -0.02, 0.9, -5] : [0.2, -0.04, 1, -5];
+    retrato ? [0, -0.02, 0.9, -5] : [0.23, -0.01, 1, -5];
 
   const caminho = (): Quadro[] => {
     const [hx, hy, hs, hr] = heroPos();
@@ -182,13 +182,13 @@ export function iniciarPalco(raiz: HTMLElement): () => void {
     // --- sol que cresce e vira a parede da cozinha
     const [hx, hy] = heroPos();
     const abre = trecho(p, 0.08, 0.165);
-    const r0 = (retrato ? W * 0.42 : Math.min(W * 0.25, H * 0.43)) * entrada * (1 + 0.012 * Math.sin(t / 900));
+    const r0 = (retrato ? W * 0.42 : Math.min(W * 0.21, H * 0.37)) * entrada * (1 + 0.012 * Math.sin(t / 900));
     const sx = W * (0.5 + hx * (retrato ? 1 : 0.95));
     const sy = H * (0.5 + hy);
     const cheio = Math.hypot(Math.max(sx, W - sx), Math.max(sy, H - sy)) + 10;
     recorte.style.clipPath = abre >= 1 ? 'none' : `circle(${mix(r0, cheio, abre * abre * abre)}px at ${sx}px ${sy}px)`;
 
-    recorte.classList.toggle('noite', p > 0.5);
+    recorte.classList.toggle('ceu', p > 0.5);
 
     const sai = trecho(p, 0.055, 0.115);
     heroTitulo.style.transform = `translate3d(0,${-sai * H * 0.5}px,0)`;

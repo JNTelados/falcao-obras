@@ -24,7 +24,7 @@
   --casca: clamp(34px, 5cqw, 80px);
   --telhado: 66cqh;
   position: relative;
-  height: 500vh;
+  height: 440vh;
 }
 .palco-tela {
   position: sticky;
@@ -50,7 +50,7 @@
 .letreiro {
   display: block;
   font-family: var(--fonte-titulo), Rockwell, Georgia, serif;
-  font-size: min(calc(70cqw / (var(--n1) * 0.69)), 16cqh);
+  font-size: min(calc(56cqw / (var(--n1) * 0.69)), 12.5cqh);
   line-height: 1;
   white-space: nowrap;
 }
@@ -75,13 +75,13 @@
 /* ---------- abertura ---------- */
 .hero-titulo {
   inset: 0;
-  padding: clamp(104px, 17cqh, 190px) 6cqw 0;
+  padding: clamp(116px, 20cqh, 220px) 6cqw 0;
   color: #1f2f68;
   pointer-events: none;
 }
 .letreiro-hero {
-  font-size: min(calc(60cqw / (var(--n2) * 0.69)), 19cqh);
-  line-height: 1;
+  font-size: min(calc(46cqw / (var(--n2) * 0.69)), 16cqh);
+  line-height: 1.02;
 }
 .letreiro-hero .mascara {
   display: table;
@@ -92,7 +92,7 @@
 }
 .hero-sub {
   margin-top: 0.12em;
-  font-size: min(4cqw, 5.4cqh);
+  font-size: min(3.1cqw, 4.4cqh);
   line-height: 1.1;
 }
 .hero-base {
@@ -214,12 +214,12 @@
 .mundo-recorte {
   inset: 0;
   overflow: hidden;
-  background: #fcbf1d;
+  background: #ffedb8;
   clip-path: circle(0 at 70% 45%);
 }
-/* céu noturno e lua: só no fim, com a casa inteira à vista */
-.mundo-recorte.noite {
-  background: radial-gradient(circle at 50% var(--ly, 84%), #fcbf1d 0 var(--lr, 56cqh), #16224f calc(var(--lr, 56cqh) + 1px));
+/* céu claro e sol: só no fim, com a casa inteira à vista */
+.mundo-recorte.ceu {
+  background: radial-gradient(circle at 50% var(--ly, 84%), #ffedb8 0 var(--lr, 56cqh), #f6f7fb calc(var(--lr, 56cqh) + 1px));
 }
 .mundo {
   position: absolute;
@@ -243,26 +243,26 @@
 .c-cozinha {
   left: 0;
   top: 0;
-  background: #fcbf1d;
+  background: #ffedb8;
   color: #1f2f68;
 }
 .c-banho {
   left: calc(100cqw + var(--gx));
   top: 0;
-  background: #2f69dc;
-  color: #fff;
+  background: #eaf2ff;
+  color: #1f2f68;
 }
 .c-obra {
   left: calc(100cqw + var(--gx));
   top: calc(100cqh + var(--gy));
-  background: #d0231f;
-  color: #fff;
+  background: #fdeeea;
+  color: #1f2f68;
 }
 .c-sala {
   left: 0;
   top: calc(100cqh + var(--gy));
-  background: #1f2f68;
-  color: #fff;
+  background: #eef1f8;
+  color: #1f2f68;
 }
 .comodo .letreiro {
   position: relative;
@@ -277,8 +277,8 @@
   margin: 1.6cqh auto 0;
   padding: 0 20px;
   font-size: clamp(1rem, 2.3cqh, 1.25rem);
-  line-height: 1.4;
-  font-weight: 600;
+  line-height: 1.5;
+  color: #34416f;
   opacity: calc(1 - var(--longe));
 }
 .js .comodo > .comodo-texto {
@@ -330,7 +330,7 @@
   position: absolute;
   z-index: 3;
   inset: 0;
-  background: #f28a24;
+  background: #ffdcb3;
   color: #1f2f68;
   clip-path: inset(0 0 0 100%);
 }
@@ -347,7 +347,7 @@
   position: absolute;
   inset: 0;
   border-radius: 16px;
-  background: linear-gradient(90deg, #c9601a, #f79a22 28%, #ffc46b 44%, #f28a24 62%, #b9510f);
+  background: linear-gradient(90deg, #f0b36c, #ffdcb3 40%, #f0b36c);
 }
 .sala-rolo::after {
   content: '';
@@ -377,7 +377,7 @@
   top: calc(var(--casca) * -1);
   width: calc(200cqw + var(--gx) + var(--casca) * 2);
   height: calc(200cqh + var(--gy) + var(--casca) * 2);
-  background: #fff7e8;
+  background: #fff;
   z-index: -1;
 }
 .telhado {
@@ -394,9 +394,7 @@
 .telhas {
   inset: 0;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  background:
-    repeating-linear-gradient(0deg, transparent 0 5cqh, rgba(0, 0, 0, 0.16) 5cqh 5.8cqh),
-    #d0231f;
+  background: #d0231f;
 }
 .frontao {
   left: 16%;
@@ -404,7 +402,7 @@
   bottom: 0;
   top: 33%;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  background: #fff7e8;
+  background: #fff;
 }
 .oculo {
   left: 50%;
@@ -429,35 +427,16 @@
   width: var(--gx);
   height: calc(200cqh + var(--gy));
 }
+/* entre os cômodos: parede lisa, só os canos aparecem */
 .parede-v,
 .laje {
-  background-color: #7c3013;
-  background-image:
-    linear-gradient(90deg, #7c3013 5px, transparent 5px),
-    linear-gradient(90deg, transparent 50%, #7c3013 50%, #7c3013 calc(50% + 5px), transparent calc(50% + 5px)),
-    repeating-linear-gradient(0deg, #7c3013 0 5px, #b5532b 5px 40px);
-  background-size:
-    84px 80px,
-    84px 80px,
-    auto;
-  background-position:
-    0 0,
-    0 40px,
-    0 0;
-}
-.parede-v {
-  box-shadow:
-    inset 14px 0 #fff7e8,
-    inset -14px 0 #fff7e8;
+  background: #fff;
 }
 .laje {
   left: 0;
   top: 100cqh;
   width: calc(200cqw + var(--gx));
   height: var(--gy);
-  box-shadow:
-    inset 0 16px #4a567f,
-    inset 0 -14px #fff7e8;
 }
 .cano,
 .cano-v {
@@ -507,7 +486,7 @@
   width: 1000cqw;
   top: calc(200cqh + var(--gy) + var(--casca));
   height: 400cqh;
-  background: linear-gradient(#2c8a5f 0 5cqh, #0f1939 5cqh);
+  background: #dfe8e2;
 }
 
 /* final */
@@ -515,14 +494,14 @@
   inset: 0 0 auto;
   padding-top: clamp(88px, 12cqh, 130px);
   text-align: center;
-  color: #fff;
+  color: #1f2f68;
   pointer-events: none;
 }
 .palco-final .letreiro {
-  font-size: min(calc(90cqw / (var(--n1) * 0.67)), 13cqh);
+  font-size: min(calc(66cqw / (var(--n1) * 0.67)), 10cqh);
 }
 .palco-final .mascara + .mascara {
-  color: #fcbf1d;
+  color: #d0231f;
 }
 
 /* ---------- celular em pé ---------- */
@@ -532,7 +511,7 @@
     --ly: 66%;
     --ar: 50;
     --telhado: 40cqh;
-    height: 440vh;
+    height: 400vh;
   }
   .letreiro {
     font-size: min(calc(80cqw / (var(--n2) * 0.7)), 11cqh);
@@ -657,7 +636,7 @@
   }
   .palco-final {
     order: 5;
-    background: #1f2f68;
+    background: #f6f7fb;
     padding: 56px 5vw;
   }
   .js .comodo > .comodo-texto,

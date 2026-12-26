@@ -12,6 +12,10 @@ const CR = '#fff7e8';
 const CZ = '#b9c1da';
 const COBRE = '#c9672b';
 const FRIA = '#2f69dc';
+/* Tons claros de fundo: paredes, móveis e chão recuam; só o que conta a história tem cor cheia. */
+const MOVEL = '#dde4f3';
+const PORTA = '#eaeff9';
+const CHAO = '#eef1f8';
 
 const SVG = {
   viewBox: '-700 0 1400 560',
@@ -44,7 +48,7 @@ export function Cozinha() {
   return (
     <svg {...SVG}>
       {/* azulejo atrás do balcão */}
-      <g stroke="#e5a312" strokeWidth="3" opacity=".55">
+      <g stroke="#f7dd98" strokeWidth="3" opacity=".6">
         <path d="M-4000 206H4000M-4000 268H4000" />
         {Array.from({ length: 42 }, (_, i) => (
           <path key={i} d={`M${-1300 + i * 62} 206V330`} />
@@ -87,16 +91,15 @@ export function Cozinha() {
       <circle cx="233" cy="190" r="10" fill={V} />
       <circle cx="269" cy="190" r="10" fill={CZ} />
       {/* balcão e armários */}
-      <path d="M-4000 352H4000V506H-4000z" fill={N} />
-      <path d="M-4000 506H4000V522H-4000z" fill="#16224f" />
+      <path d="M-4000 352H4000V522H-4000z" fill={MOVEL} />
       {[-860, -700, -540, -380, 180, 340, 500, 660, 820].map((x) => (
         <g key={x}>
-          <rect x={x + 10} y="366" width="140" height="128" rx="6" fill="#28376f" />
-          <rect x={x + 58} y="378" width="44" height="8" rx="4" fill={A} />
+          <rect x={x + 10} y="366" width="140" height="138" rx="8" fill={PORTA} />
+          <rect x={x + 62} y="380" width="36" height="7" rx="3.5" fill={CZ} />
         </g>
       ))}
-      <path d="M-4000 332H4000V354H-4000z" fill={CR} />
-      <path d="M-4000 350H4000V356H-4000z" fill="#e3cfa6" />
+      <path d="M-4000 332H4000V354H-4000z" fill="#fff" />
+      <path d="M-4000 350H4000V355H-4000z" fill={CZ} />
       {/* fogão */}
       <rect x="-170" y="326" width="340" height="184" rx="8" fill="#fff" />
       <path d="M142 326h20a8 8 0 0 1 8 8v168a8 8 0 0 1-8 8h-20z" fill="#dfe4f1" />
@@ -135,16 +138,12 @@ export function Cozinha() {
       <path d="M-160 236h20v13h-20zM-12 236h20v13h-20z" fill={VE} />
       <path d="M-148 222c0-18 28-28 72-28s72 10 72 28z" fill={VE} />
       <circle cx="-76" cy="188" r="10" fill={N} />
-      <g data-vapor fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round">
+      <g data-vapor fill="none" stroke="#e7cf95" strokeWidth="8" strokeLinecap="round">
         <path d="M-104 168c-14-18 14-28 0-48" />
         <path d="M-74 160c-14-18 14-28 0-48" />
         <path d="M-44 168c-14-18 14-28 0-48" />
       </g>
-      {/* chão em xadrez */}
-      <path d="M-4000 520H4000V600H-4000z" fill={CR} />
-      {Array.from({ length: 24 }, (_, i) => (
-        <path key={i} d={`M${-1200 + i * 100} 520h50l-12 40h-54z`} fill={N} opacity=".9" />
-      ))}
+      <path d="M-4000 520H4000V600H-4000z" fill={CHAO} />
     </svg>
   );
 }
@@ -153,9 +152,9 @@ export function Banho() {
   return (
     <svg {...SVG}>
       {/* azulejos */}
-      <path d="M-4000 196H4000V520H-4000z" fill="#dbe8ff" />
-      <path d="M-4000 184H4000V200H-4000z" fill={N} />
-      <g stroke="#a9c6fb" strokeWidth="3">
+      <path d="M-4000 196H4000V520H-4000z" fill="#d6e4fd" />
+      <path d="M-4000 190H4000V200H-4000z" fill="#fff" />
+      <g stroke="#c3d7fb" strokeWidth="3">
         <path d="M-4000 250H4000M-4000 304H4000M-4000 358H4000M-4000 412H4000M-4000 466H4000" />
         {Array.from({ length: 48 }, (_, i) => (
           <path key={i} d={`M${-1290 + i * 54} 200V520`} />
@@ -219,8 +218,7 @@ export function Banho() {
       <path d="M330 226h120" stroke={N} strokeWidth="9" strokeLinecap="round" />
       <path d="M348 226h72v128h-72z" fill={V} />
       <path d="M348 320h72v12h-72z" fill="#fff" />
-      <path d="M-4000 520H4000V600H-4000z" fill={N} />
-      <path d="M-4000 520H4000V530H-4000z" fill="#34416f" />
+      <path d="M-4000 520H4000V600H-4000z" fill={CHAO} />
     </svg>
   );
 }
@@ -245,7 +243,7 @@ export function Obra() {
       {/* reboco aberto: tijolo à vista */}
       <path
         d="M-430 520 -418 396l-26-70 34-86-12-78 66-40 88 16 92-40 118 26 96-30 104 32 78-12 40 74-20 92 34 80-26 74 14 86z"
-        fill={VE}
+        fill="#eab9a6"
       />
       <clipPath id="reboco">
         <path d="M-430 520 -418 396l-26-70 34-86-12-78 66-40 88 16 92-40 118 26 96-30 104 32 78-12 40 74-20 92 34 80-26 74 14 86z" />
@@ -260,13 +258,12 @@ export function Obra() {
               width="72"
               height="25"
               rx="2"
-              fill={(r * 5 + c * 3) % 7 === 0 ? '#c9512a' : (r + c) % 3 ? '#b5401f' : '#a93a1d'}
+              fill={(r * 5 + c * 3) % 7 === 0 ? '#dd9a80' : '#d88d71'}
             />
           )),
         )}
       </g>
       {/* o que a parede esconde */}
-      <path d="M178-900V120M60-900V120" stroke="#b31b1a" strokeWidth="16" />
       <Cano d="M178 92V430H4000" cor="#8b96b8" w={18} />
       <Cano d="M-140 520V200H60V84" cor={L} w={13} />
       <Cano d="M-60 520V340H4000" cor={FRIA} w={11} />
@@ -294,8 +291,7 @@ export function Obra() {
         <path d="M-40-62C-34-112 34-112 40-62" stroke="#8b96b8" strokeWidth="5" fill="none" />
         <path d="m6-66 22-56" stroke={V} strokeWidth="11" strokeLinecap="round" />
       </g>
-      <path d="M-4000 520H4000V600H-4000z" fill="#662a14" />
-      <path d="M-4000 520H4000V530H-4000z" fill="#8a3f1d" />
+      <path d="M-4000 520H4000V600H-4000z" fill={CHAO} />
     </svg>
   );
 }
@@ -303,9 +299,7 @@ export function Obra() {
 export function Sala() {
   return (
     <svg {...SVG}>
-      {/* tapete e chão */}
-      <path d="M-4000 520H4000V600H-4000z" fill="#7c3013" />
-      <path d="M-4000 520H4000V529H-4000z" fill="#a34a1c" />
+      <path d="M-4000 520H4000V600H-4000z" fill={CHAO} />
       {/* planta */}
       <g>
         <path d="M-394 520c0-90 8-140 16-196" stroke="#1f6b4a" strokeWidth="8" fill="none" />
@@ -314,7 +308,7 @@ export function Sala() {
         <path d="M-434 440h92v16h-92z" fill={A} />
       </g>
       {/* candeeiro */}
-      <path d="M300 520V222" stroke={CR} strokeWidth="9" />
+      <path d="M300 520V222" stroke={N} strokeWidth="7" />
       <rect x="262" y="508" width="76" height="14" rx="7" fill={N} />
       <path d="M262 150h76l26 86H236z" fill={A} />
       <path d="M276 160h16l-6 66h-28z" fill="#ffe388" />

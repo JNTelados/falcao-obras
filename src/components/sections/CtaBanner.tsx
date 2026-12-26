@@ -11,23 +11,23 @@ import { WhatsAppGlyph } from '@/components/ui/WhatsAppFloat';
 import { Falcao } from '@/components/arte/Falcao';
 import { scrollToSection } from '@/lib/utils';
 
-/** Despedida em cor cheia: o falcão volta e pousa ao lado da chamada. */
+/** Despedida no mesmo amarelo claro da abertura: o falcão volta e pousa ao lado da chamada. */
 export function CtaBanner() {
   const { t } = useI18n();
   const secao = useRef<HTMLElement>(null);
   useProgresso(secao, 1, 1);
 
   return (
-    <section ref={secao} aria-labelledby="cta-title" className="relative overflow-hidden bg-flame-400 text-graphite-900">
+    <section ref={secao} aria-labelledby="cta-title" className="relative overflow-hidden bg-[#ffedb8] text-graphite-900">
       <Container size="wide" className="grid items-center gap-10 py-16 lg:grid-cols-12 lg:py-24">
         <div className="lg:col-span-7">
-          <h2 id="cta-title" className="font-display text-[2.2rem] leading-[1.1] sm:text-[3rem] lg:text-[3.6rem]">
+          <h2 id="cta-title" className="font-display text-[2.2rem] leading-[1.1] sm:text-[3rem] lg:text-[3.2rem]">
             {t.cta.title}
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed">{t.cta.subtitle}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button
-              variant="primary"
+              variant="secondary"
               size="lg"
               onClick={() => scrollToSection('pedido')}
               iconRight={<ArrowRight className="h-5 w-5" />}

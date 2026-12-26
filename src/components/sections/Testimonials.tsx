@@ -37,11 +37,11 @@ export function Testimonials() {
           </p>
         </div>
 
-        <RevealGroup className="mt-12 grid gap-5 md:grid-cols-2">
+        <RevealGroup className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
           {TESTIMONIAL_IDS.map((id) => {
             const item = t.testimonials.items[id];
             return (
-              <RevealItem key={id} className="rounded-3xl bg-graphite-50 p-7 sm:p-8">
+              <RevealItem key={id} className="border-t border-graphite-200 pt-7">
                 <figure className="flex h-full flex-col">
                   <blockquote className="text-lg leading-relaxed text-graphite-900">“{item.quote}”</blockquote>
                   <figcaption className="mt-auto pt-6">

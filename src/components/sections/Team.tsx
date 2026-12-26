@@ -28,19 +28,19 @@ export function Team() {
           align="left"
           titleId="equipa-title"
         />
-        <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <RevealGroup className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {TEAM_IDS.map((id) => {
             const m = t.team.items[id];
             return (
-              <RevealItem key={id} className="rounded-3xl bg-white p-6">
+              <RevealItem key={id}>
                 <span
-                  className="grid h-14 w-14 place-items-center rounded-full bg-graphite-900 text-lg font-bold text-white"
+                  className="grid h-14 w-14 place-items-center rounded-full bg-white text-lg font-bold text-graphite-900"
                   aria-hidden="true"
                 >
                   {iniciais(m.name)}
                 </span>
                 <h3 className="mt-5 text-xl leading-tight text-graphite-900">{m.name}</h3>
-                <p className="mt-1 text-[0.95rem] font-semibold text-ember-500">{m.role}</p>
+                <p className="mt-1 text-[0.95rem] font-semibold text-graphite-700">{m.role}</p>
                 <p className="mt-3 text-base leading-relaxed text-graphite-600">{m.bio}</p>
                 {m.responsibility ? (
                   <p className="mt-3 flex gap-2 text-sm font-semibold leading-snug text-graphite-900">

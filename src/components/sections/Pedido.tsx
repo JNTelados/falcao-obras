@@ -64,13 +64,12 @@ export function Pedido() {
   ].join('\n');
 
   return (
-    <section id="pedido" aria-labelledby="pedido-title" className="relative overflow-hidden bg-graphite-900 pb-16 pt-24 text-white lg:pb-24 lg:pt-28">
+    <section id="pedido" aria-labelledby="pedido-title" className="relative overflow-hidden bg-graphite-50 pb-16 pt-24 text-graphite-900 lg:pb-24 lg:pt-28">
       <Container size="wide">
         <SectionHeading
           eyebrow={t.pedido.eyebrow}
           title={t.pedido.title}
           subtitle={t.pedido.subtitle}
-          tone="light"
           align="left"
           titleId="pedido-title"
         />
@@ -88,7 +87,7 @@ export function Pedido() {
                     onClick={() => trocar(id)}
                     className={cn(
                       'group flex h-full w-full items-center gap-2.5 rounded-2xl p-2 pr-3 lg:p-1.5 lg:pr-3 text-left text-[0.92rem] font-semibold leading-tight transition-colors duration-200 sm:text-base',
-                      on ? 'bg-white text-graphite-900' : 'bg-white/[0.06] text-white hover:bg-white/[0.12]',
+                      on ? 'bg-graphite-900 text-white' : 'bg-white text-graphite-900 hover:bg-graphite-100',
                     )}
                   >
                     <span className="grid h-12 w-12 shrink-0 lg:h-11 lg:w-11 place-items-center rounded-xl bg-graphite-50">
