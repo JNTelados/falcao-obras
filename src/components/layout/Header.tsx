@@ -1,26 +1,24 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useMenosMovimento } from '@/lib/useMenosMovimento';
 import { ArrowRight, Clock, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
 import { COMPANY, SECTION_IDS, mailHref, mapsHref, telHref, whatsappHref, type SectionId } from '@/lib/site';
 import { cn, scrollToSection } from '@/lib/utils';
-import { EASE } from '@/lib/motion';
 import { Button, LinkButton } from '@/components/ui/Button';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 import { Logo } from '@/components/ui/Logo';
 import { WhatsAppGlyph } from '@/components/ui/WhatsAppFloat';
 
 const NAV = SECTION_IDS.filter((id) => id !== 'inicio');
+/** Na barra do computador, só o essencial; o resto está no menu do celular e no rodapé. */
+const NAV_BARRA = NAV.filter((id) => ['servicos', 'sobre', 'depoimentos', 'faq', 'contacto'].includes(id));
 
 /** Menu em pílula: a logo sempre sobre branco, como na arte original. */
 export function Header() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<SectionId>('inicio');
-  const reduce = useMenosMovimento();
 
   // Destaca o link da secção visível.
   useEffect(() => {
@@ -58,39 +56,32 @@ export function Header() {
 
   return (
     <header data-site-header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 rounded-full bg-white pl-5 pr-2.5 shadow-lift sm:pl-7">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 rounded-full bg-white pl-5 pr-2.5 shadow-soft ring-1 ring-graphite-900/5 sm:pl-7">
         <a
           href="#inicio"
           onClick={(e) => {
             e.preventDefault();
             go('inicio');
           }}
-          className="shrink-0 rounded-lg transition-transform duration-300 hover:scale-[1.04]"
+          className="shrink-0 rounded-lg"
           aria-label={`${COMPANY.name} — ${t.nav.inicio}`}
         >
           <Logo height={46} />
         </a>
 
-        <nav aria-label={t.nav.menu} className="hidden items-center xl:flex">
-          {NAV.map((id) => (
+        <nav aria-label={t.nav.menu} className="hidden items-center gap-1 lg:flex">
+          {NAV_BARRA.map((id) => (
             <button
               key={id}
               type="button"
               onClick={() => go(id)}
               aria-current={active === id ? 'true' : undefined}
               className={cn(
-                'relative rounded-full px-3 py-2 text-[0.95rem] font-semibold transition-colors duration-200',
-                active === id ? 'text-white' : 'text-graphite-700 hover:text-ember-500',
+                'rounded-full px-3 py-2 text-[0.95rem] font-semibold transition-colors duration-200',
+                active === id ? 'text-ember-500' : 'text-graphite-700 hover:text-ember-500',
               )}
             >
-              {active === id ? (
-                <motion.span
-                  layoutId="nav-active"
-                  className="absolute inset-0 rounded-full bg-graphite-900"
-                  transition={{ duration: reduce ? 0 : 0.4, ease: EASE }}
-                />
-              ) : null}
-              <span className="relative">{t.nav[id]}</span>
+              {t.nav[id]}
             </button>
           ))}
         </nav>
@@ -99,7 +90,7 @@ export function Header() {
           <LanguageSwitcher tone="solid" />
           <a
             href={telHref(0)}
-            className="hidden h-11 items-center gap-2 rounded-full px-3 text-[0.95rem] font-bold text-graphite-900 transition-colors hover:text-ember-500 md:inline-flex xl:hidden 2xl:inline-flex"
+            className="hidden h-11 items-center gap-2 rounded-full px-3 text-[0.95rem] font-bold text-graphite-900 transition-colors hover:text-ember-500 md:inline-flex lg:hidden xl:inline-flex"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             {COMPANY.phones[0].display}
@@ -113,22 +104,17 @@ export function Header() {
             aria-expanded={open}
             aria-controls="menu-mobile"
             aria-label={open ? t.nav.close : t.nav.openMenu}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-graphite-900 text-white transition-colors hover:bg-ember-500 xl:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-graphite-900 text-white transition-colors hover:bg-ember-500 lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      <AnimatePresence>
         {open ? (
-          <motion.div
+          <div
             id="menu-mobile"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -16, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -16, scale: 0.98 }}
-            transition={{ duration: 0.28, ease: EASE }}
-            className="mx-auto mt-2 max-h-[calc(100svh-6.5rem)] max-w-7xl overflow-y-auto rounded-4xl bg-graphite-900 p-6 text-white shadow-lift xl:hidden"
+            className="mx-auto mt-2 max-h-[calc(100svh-6.5rem)] max-w-7xl animate-fade-up overflow-y-auto rounded-4xl bg-graphite-900 p-6 text-white shadow-lift [animation-duration:0.25s] lg:hidden"
           >
             <nav aria-label={t.nav.menu} className="grid sm:grid-cols-2">
               {NAV.map((id) => (
@@ -137,7 +123,7 @@ export function Header() {
                   type="button"
                   onClick={() => go(id)}
                   className={cn(
-                    'flex items-center justify-between py-2 text-left font-display text-[1.6rem] transition-colors',
+                    'py-2 text-left text-xl font-semibold transition-colors',
                     active === id ? 'text-flame-400' : 'hover:text-flame-400',
                   )}
                 >
@@ -191,9 +177,8 @@ export function Header() {
                 </a>
               </li>
             </ul>
-          </motion.div>
+          </div>
         ) : null}
-      </AnimatePresence>
     </header>
   );
 }

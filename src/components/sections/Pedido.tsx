@@ -64,7 +64,7 @@ export function Pedido() {
   ].join('\n');
 
   return (
-    <section id="pedido" aria-labelledby="pedido-title" className="relative overflow-hidden bg-graphite-900 pb-20 pt-26 text-white lg:py-30">
+    <section id="pedido" aria-labelledby="pedido-title" className="relative overflow-hidden bg-graphite-900 pb-16 pt-24 text-white lg:pb-24 lg:pt-28">
       <Container size="wide">
         <SectionHeading
           eyebrow={t.pedido.eyebrow}
@@ -88,11 +88,11 @@ export function Pedido() {
                     onClick={() => trocar(id)}
                     className={cn(
                       'group flex h-full w-full items-center gap-2.5 rounded-2xl p-2 pr-3 lg:p-1.5 lg:pr-3 text-left text-[0.92rem] font-semibold leading-tight transition-colors duration-200 sm:text-base',
-                      on ? 'bg-flame-400 text-graphite-900' : 'bg-graphite-800 text-white hover:bg-graphite-700',
+                      on ? 'bg-white text-graphite-900' : 'bg-white/[0.06] text-white hover:bg-white/[0.12]',
                     )}
                   >
-                    <span className="grid h-12 w-12 shrink-0 lg:h-11 lg:w-11 place-items-center rounded-xl bg-canvas-soft">
-                      <Ferramenta id={id} className="h-9 w-9 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
+                    <span className="grid h-12 w-12 shrink-0 lg:h-11 lg:w-11 place-items-center rounded-xl bg-graphite-50">
+                      <Ferramenta id={id} className="h-8 w-8" />
                     </span>
                     <span className="flex-1">{t.services.items[id].title}</span>
                     <span className="max-sm:hidden" aria-hidden="true">
@@ -132,13 +132,13 @@ export function Pedido() {
           </div>
 
           {/* guia de serviço */}
-          <div className="flex flex-col rounded-3xl bg-canvas-soft p-6 text-graphite-900 lg:col-span-3">
-            <h3 className="font-display text-2xl">{t.pedido.guia}</h3>
+          <div className="flex flex-col rounded-3xl bg-white p-6 text-graphite-900 lg:col-span-3">
+            <h3 className="text-xl">{t.pedido.guia}</h3>
             <div aria-live="polite" className="mt-3">
               {itens.length ? (
                 <ol className="grid gap-1.5 text-base font-semibold">
                   {itens.map((id, i) => (
-                    <li key={id} className="flex gap-2.5 border-b border-dashed border-graphite-300 pb-1.5">
+                    <li key={id} className="flex gap-2.5 border-b border-graphite-200 pb-1.5">
                       <span className="tabular-nums text-ember-500">{i + 1}.</span>
                       {t.services.items[id].title}
                     </li>
@@ -169,7 +169,7 @@ export function Pedido() {
               </div>
             </fieldset>
 
-            <p className="mt-5 flex items-baseline justify-between gap-3 border-t-2 border-graphite-900 pt-3">
+            <p className="mt-5 flex items-baseline justify-between gap-3 border-t border-graphite-200 pt-3">
               <span className="font-semibold">{t.pedido.deslocacao}</span>
               {zona === null ? null : <span className="font-display text-2xl text-ember-500">{zonas[zona].fee}</span>}
             </p>
@@ -178,7 +178,7 @@ export function Pedido() {
             <div className="mt-auto pt-6" aria-live="polite">
               {fechada ? (
                 <>
-                  <p className="font-display text-xl leading-tight">{t.pedido.prontoTitulo}</p>
+                  <p className="text-lg font-bold leading-tight">{t.pedido.prontoTitulo}</p>
                   <p className="mb-4 mt-1 text-[0.95rem] text-graphite-600">{t.pedido.prontoTexto}</p>
                   <LinkButton href={whatsappHref(texto)} external variant="whatsapp" fullWidth iconLeft={<WhatsAppGlyph className="h-5 w-5" />}>
                     {t.pedido.enviar}

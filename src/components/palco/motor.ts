@@ -30,56 +30,23 @@ function interpolar(q: Quadro[], p: number) {
 }
 
 const CORES = ['#fcbf1d', '#f28a24', '#d0231f'];
-type Tipo = 'brasa' | 'gota' | 'caco' | 'tinta' | 'estrela';
 
-/** Sprites prontos: um canvas por tipo e cor, nítido e borrado. */
-function criarSprites() {
-  const faz = (tipo: Tipo, cor: string, borrado: boolean) => {
+/** Brasa do rastro do falcão, desenhada uma vez por cor. */
+function criarBrasas() {
+  return CORES.map((cor) => {
     const c = document.createElement('canvas');
     c.width = c.height = 96;
     const g = c.getContext('2d')!;
-    if (borrado) g.filter = 'blur(5px)';
     g.translate(48, 48);
     g.fillStyle = cor;
     g.beginPath();
-    if (tipo === 'brasa') {
-      g.moveTo(0, -30);
-      g.bezierCurveTo(14, -10, 18, 0, 18, 11);
-      g.arc(0, 11, 18, 0, Math.PI);
-      g.bezierCurveTo(-18, 0, -14, -10, 0, -30);
-    } else if (tipo === 'gota') {
-      g.moveTo(0, -28);
-      g.bezierCurveTo(12, -8, 16, 0, 16, 10);
-      g.arc(0, 10, 16, 0, Math.PI);
-      g.bezierCurveTo(-16, 0, -12, -8, 0, -28);
-    } else if (tipo === 'caco') {
-      g.moveTo(-20, -16);
-      g.lineTo(18, -22);
-      g.lineTo(23, 12);
-      g.lineTo(-10, 22);
-    } else if (tipo === 'tinta') {
-      g.arc(0, 0, 18, 0, 7);
-    } else {
-      g.arc(0, 0, 5, 0, 7);
-    }
+    g.moveTo(0, -30);
+    g.bezierCurveTo(14, -10, 18, 0, 18, 11);
+    g.arc(0, 11, 18, 0, Math.PI);
+    g.bezierCurveTo(-18, 0, -14, -10, 0, -30);
     g.fill();
-    if (tipo === 'gota') {
-      g.fillStyle = 'rgba(255,255,255,.7)';
-      g.beginPath();
-      g.arc(-6, 9, 5, 0, 7);
-      g.fill();
-    }
     return c;
-  };
-  const par = (t: Tipo, cores: string[]) =>
-    cores.map((c) => [faz(t, c, false), faz(t, c, true)] as const);
-  return {
-    brasa: par('brasa', CORES),
-    gota: par('gota', ['#8fb8ff', '#dbe8ff', '#ffffff']),
-    caco: par('caco', ['#fff7e8', '#1f2f68', '#fcbf1d']),
-    tinta: par('tinta', ['#fcbf1d', '#fff7e8', '#d0231f']),
-    estrela: par('estrela', ['#fff7e8', '#fcbf1d', '#ffffff']),
-  };
+  });
 }
 
 export function iniciarPalco(raiz: HTMLElement): () => void {
@@ -107,16 +74,17 @@ export function iniciarPalco(raiz: HTMLElement): () => void {
   const tinta = $('.sala-tinta');
   const rolo = $('.sala-rolo');
   const vapor = $('[data-vapor]');
-  const canvas = $$('canvas') as unknown as HTMLCanvasElement[];
-  const g = canvas.map((c) => c.getContext('2d')!);
-  const sprites = criarSprites();
+  const canvas = $<HTMLCanvasElement>('canvas');
+  const g = canvas.getContext('2d')!;
+  const brasas = criarBrasas();
 
   let W = 0, H = 0, gx = 0, gy = 0, borda = 0, telhado = 0, u = 1, base = 1, dpr = 1;
   let topo = 0, curso = 1;
   let retrato = false;
   let cur = 0, alvo = 0, visivel = true, raf = 0, antes = 0, vel = 0, fase = 0;
   let nasceu = 0;
-  const rastro: { x: number; y: number; vx: number; vy: number; v: number; s: number; r: number; t: Tipo; k: number }[] = [];
+  let obraFeita = -1, tintaFeita = -1, sujo = false;
+  const rastro: { x: number; y: number; vx: number; vy: number; v: number; s: number; r: number; k: number }[] = [];
 
   const medir = () => {
     W = tela.clientWidth;
@@ -129,10 +97,8 @@ export function iniciarPalco(raiz: HTMLElement): () => void {
     u = (parseFloat(getComputedStyle(artes[0]).height) || H * 0.58) / 560;
     base = retrato ? W * 0.98 : Math.min(W * 0.46, H * 0.86);
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.forEach((c) => {
-      c.width = W * dpr;
-      c.height = H * dpr;
-    });
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
     topo = raiz.getBoundingClientRect().top + window.scrollY;
     curso = Math.max(1, raiz.offsetHeight - H);
     ator.style.width = `${base}px`;
@@ -208,13 +174,9 @@ export function iniciarPalco(raiz: HTMLElement): () => void {
     return { x: f[1], y: f[2], z: f[3], zc };
   };
 
-  const tipoEm = (p: number): Tipo =>
-    p < 0.32 ? 'brasa' : p < 0.485 ? 'gota' : p < 0.65 ? 'caco' : p < 0.84 ? 'tinta' : 'estrela';
-  const trocas = [0.32, 0.485, 0.65, 0.84];
-
   const desenhar = (t: number, dt: number) => {
     // entrada: 0 -> 1 depois que o falcão se desenha no centro
-    const entrada = suave(trecho(t - nasceu, 1050, 1900));
+    const entrada = suave(trecho(t - nasceu, 450, 1250));
     const p = cur;
 
     // --- sol que cresce e vira a parede da cozinha
@@ -225,6 +187,8 @@ export function iniciarPalco(raiz: HTMLElement): () => void {
     const sy = H * (0.5 + hy);
     const cheio = Math.hypot(Math.max(sx, W - sx), Math.max(sy, H - sy)) + 10;
     recorte.style.clipPath = abre >= 1 ? 'none' : `circle(${mix(r0, cheio, abre * abre * abre)}px at ${sx}px ${sy}px)`;
+
+    recorte.classList.toggle('noite', p > 0.5);
 
     const sai = trecho(p, 0.055, 0.115);
     heroTitulo.style.transform = `translate3d(0,${-sai * H * 0.5}px,0)`;
@@ -270,12 +234,15 @@ export function iniciarPalco(raiz: HTMLElement): () => void {
     // --- obra: azulejos entram na ordem em que o falcão passa
     const n = azulejos.length;
     const obra = trecho(p, 0.525, 0.61) * (n + 5);
-    azulejos.forEach((el, i) => {
-      const ord = (i % 7) * 4 + Math.floor(i / 7);
-      const v = lim((obra - ord) / 5);
-      const e = v <= 0 ? 0 : 1 + 2.7 * (v - 1) ** 3 + 1.7 * (v - 1) ** 2;
-      el.style.transform = `scale(${e}) rotate(${(1 - v) * -35}deg)`;
-    });
+    if (obra !== obraFeita) {
+      obraFeita = obra;
+      azulejos.forEach((el, i) => {
+        const ord = (i % 7) * 4 + Math.floor(i / 7);
+        const v = lim((obra - ord) / 5);
+        const e = v <= 0 ? 0 : 1 + 2.7 * (v - 1) ** 3 + 1.7 * (v - 1) ** 2;
+        el.style.transform = `scale(${e}) rotate(${(1 - v) * -35}deg)`;
+      });
+    }
 
     // --- sala: três passadas de rolo, em zigue-zague
     const q = trecho(p, 0.69, 0.805) * 3;
@@ -283,7 +250,8 @@ export function iniciarPalco(raiz: HTMLElement): () => void {
     const L = [1 - us[0], 0, 1 - us[2]].map((v) => v * 100);
     const R = [1, us[1], 1].map((v) => v * 100);
     const a = 100 / 3, b = 200 / 3;
-    tinta.style.clipPath = `polygon(${L[0]}% 0,${L[0]}% ${a}%,${L[1]}% ${a}%,${L[1]}% ${b}%,${L[2]}% ${b}%,${L[2]}% 100%,${R[2]}% 100%,${R[2]}% ${b}%,${R[1]}% ${b}%,${R[1]}% ${a}%,${R[0]}% ${a}%,${R[0]}% 0)`;
+    if (q !== tintaFeita) tinta.style.clipPath = `polygon(${L[0]}% 0,${L[0]}% ${a}%,${L[1]}% ${a}%,${L[1]}% ${b}%,${L[2]}% ${b}%,${L[2]}% 100%,${R[2]}% 100%,${R[2]}% ${b}%,${R[1]}% ${b}%,${R[1]}% ${a}%,${R[0]}% ${a}%,${R[0]}% 0)`;
+    tintaFeita = q;
     const linha = Math.min(2, Math.floor(q));
     const frente = linha === 1 ? us[1] : 1 - us[linha];
     const rx = frente * W, ry = ((0.5 + suave(trecho(q, 0.93, 1.07)) + suave(trecho(q, 1.93, 2.07))) * H) / 3;
@@ -323,43 +291,20 @@ export function iniciarPalco(raiz: HTMLElement): () => void {
     ator.style.transform = `translate3d(${(cx * W).toFixed(2)}px,${((cy + flutua) * H).toFixed(2)}px,0) scale(${(cs * fl).toFixed(4)},${cs.toFixed(4)}) rotate(${giro.toFixed(2)}deg)`;
 
     // batida: calma em repouso, forte quando voa
-    const amp = lim(0.3 + anda * 0.9) * trecho(t - nasceu, 700, 1100);
+    const amp = lim(0.3 + anda * 0.9) * trecho(t - nasceu, 300, 600);
     fase += dt * mix(3.4, 13, lim(anda));
     const onda = 0.5 - 0.5 * Math.cos(fase + 0.5 * Math.sin(fase));
     const f = mix(1, -0.62, amp * onda);
     const tr = `skewX(${(8 * amp * Math.sin(fase)).toFixed(2)}deg) scaleY(${f.toFixed(3)})`;
     asas.forEach((el) => (el.style.transform = tr));
 
-    // --- partículas
-    g.forEach((k) => {
-      k.setTransform(dpr, 0, 0, dpr, 0, 0);
-      k.clearRect(0, 0, W, H);
-    });
-    const tipo = tipoEm(p);
-    let troca = 1;
-    trocas.forEach((m) => (troca = Math.min(troca, lim(Math.abs(p - m) / 0.018))));
-    const N = retrato ? 26 : 54;
-    const lista = sprites[tipo];
-    const sobe = tipo === 'gota' || tipo === 'caco' || tipo === 'tinta' ? -1 : 1;
-    const parado = tipo === 'estrela' ? 0.04 : 1;
-    for (let i = 0; i < N; i++) {
-      const z = 0.25 + ((i * 0.618) % 1) * 1.15;
-      const perto = z > 1.18;
-      const px = ((i * 0.7548 + 0.03 * Math.sin(t / 1700 + i)) % 1) * W;
-      const anda2 = ((i * 0.5698 + sobe * ((t / 21000) * z * parado + p * 2.2 * z)) % 1 + 1) % 1;
-      const py = (1.1 - anda2 * 1.2) * H;
-      const tam = (perto ? 74 : 15 + z * 17) * (retrato ? 0.72 : 1);
-      const k = perto ? g[1] : g[0];
-      k.globalAlpha = troca * entrada * (tipo === 'estrela' ? 0.9 : perto ? 0.7 : 0.42 + z * 0.45);
-      const s = lista[i % 3][perto ? 1 : 0];
-      k.save();
-      k.translate(px, py);
-      if (tipo !== 'gota') k.rotate(Math.sin(t / 900 + i) * 0.5 + (tipo === 'caco' ? t / 1500 + i : 0));
-      k.drawImage(s, -tam / 2, -tam / 2, tam, tam);
-      k.restore();
+    // --- rastro: brasas só enquanto o falcão voa, nunca paradas sobre o texto
+    if (sujo) {
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, W, H);
+      sujo = false;
     }
-    // rastro do falcão
-    if (entrada > 0.02 && Math.random() < dt * (8 + anda * 60)) {
+    if (entrada > 0.02 && anda > 0.15 && Math.random() < dt * anda * 26) {
       const comp = base * cs;
       rastro.push({
         x: W * (0.5 + cx) - Math.sign(fl) * comp * (0.18 + Math.random() * 0.2),
@@ -367,12 +312,11 @@ export function iniciarPalco(raiz: HTMLElement): () => void {
         vx: -Math.sign(fl) * (30 + Math.random() * 90) * (0.4 + anda),
         vy: -20 - Math.random() * 50,
         v: 1,
-        s: (14 + Math.random() * 20) * (0.5 + cs * 0.7),
+        s: (8 + Math.random() * 12) * (0.5 + cs * 0.7),
         r: Math.random() * 6,
-        t: 'brasa',
         k: (Math.random() * 3) | 0,
       });
-      if (rastro.length > 70) rastro.shift();
+      if (rastro.length > 30) rastro.shift();
     }
     for (let i = rastro.length - 1; i >= 0; i--) {
       const b2 = rastro[i];
@@ -383,14 +327,13 @@ export function iniciarPalco(raiz: HTMLElement): () => void {
       }
       b2.x += b2.vx * dt;
       b2.y += b2.vy * dt;
-      const k = g[0];
-      k.globalAlpha = b2.v;
-      k.save();
-      k.translate(b2.x, b2.y);
-      k.rotate(Math.sin(b2.r + b2.v * 4) * 0.5);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.globalAlpha = b2.v;
+      g.translate(b2.x, b2.y);
+      g.rotate(Math.sin(b2.r + b2.v * 4) * 0.5);
       const tam = b2.s * (0.4 + 0.6 * b2.v) * 1.6;
-      k.drawImage(sprites.brasa[b2.k][0], -tam / 2, -tam / 2, tam, tam);
-      k.restore();
+      g.drawImage(brasas[b2.k], -tam / 2, -tam / 2, tam, tam);
+      sujo = true;
     }
   };
 

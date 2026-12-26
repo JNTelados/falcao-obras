@@ -38,15 +38,16 @@
     @apply bg-gold-400/30 text-graphite-950;
   }
 
+  /* A fonte da marca fica só nos títulos grandes; os pequenos usam a do texto, mais leve */
   h1,
-  h2,
-  h3,
-  h4 {
+  h2 {
     @apply font-display text-balance;
-    /* A fonte da marca só tem um peso: sem negrito falso do navegador */
+    /* Só tem um peso: sem negrito falso do navegador */
     font-weight: 400 !important;
     font-synthesis: none;
-    letter-spacing: 0;
+  }
+  h3 {
+    @apply font-bold text-balance;
   }
 
   p {
@@ -106,39 +107,49 @@
   }
 }
 
-/* ---------- faixa correndo ---------- */
-.faixa {
-  transform: rotate(-1.2deg) scaleX(1.03);
+/* ---------- entrada suave ao rolar ----------
+   `data-surge` só é posto por JavaScript em quem ainda está abaixo da tela:
+   sem JS, ou antes de hidratar, nada fica escondido. */
+.surge[data-surge='espera'],
+[data-surge='espera'] > .surge-item {
+  opacity: 0;
+  transform: translateY(14px);
 }
-.faixa-trilho {
-  animation: corre 42s linear infinite;
+.surge[data-surge='visto'],
+[data-surge='visto'] > .surge-item {
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--atraso, 0s),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--atraso, 0s);
 }
-.faixa:hover .faixa-trilho {
-  animation-play-state: paused;
+.surge-item:nth-child(4n + 2) {
+  --atraso: 0.06s;
 }
-@keyframes corre {
-  to {
-    transform: translateX(-50%);
+.surge-item:nth-child(4n + 3) {
+  --atraso: 0.12s;
+}
+.surge-item:nth-child(4n + 4) {
+  --atraso: 0.18s;
+}
+@media print {
+  .surge,
+  .surge-item {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
-/* ---------- galeria de serviços ---------- */
-.galeria-janela {
-  overflow-x: auto;
+/* Animações contínuas param quando a seção sai da tela */
+[data-fora] .bater .asa {
+  animation-play-state: paused;
+}
+
+/* ---------- serviços: no celular, uma fileira que se arrasta ---------- */
+.fileira {
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
-.galeria-janela::-webkit-scrollbar {
+.fileira::-webkit-scrollbar {
   display: none;
-}
-.galeria.presa .galeria-tela {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow: hidden;
-}
-.galeria.presa .galeria-janela {
-  overflow: visible;
 }
 
 /* ---------- caixa de ferramentas ---------- */

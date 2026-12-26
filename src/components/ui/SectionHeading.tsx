@@ -37,7 +37,7 @@ export function SectionHeading({
       <h2
         id={titleId}
         className={cn(
-          'font-display text-[2.1rem] leading-[1.06] sm:text-5xl lg:text-[3.6rem]',
+          'font-display text-[1.9rem] leading-[1.15] sm:text-[2.25rem] lg:text-[2.6rem]',
           tone === 'dark' ? 'text-graphite-950' : 'text-white',
         )}
       >

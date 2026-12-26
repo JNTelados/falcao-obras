@@ -7,15 +7,16 @@ import { StructuredData } from '@/components/seo/StructuredData';
 import './globals.css';
 
 const texto = Barlow({
-  subsets: ['latin', 'latin-ext'],
+  // `latin` já cobre todos os acentos do português e o símbolo do euro.
+  subsets: ['latin'],
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '600', '700'],
   variable: '--fonte-texto',
 });
 
 /** Serifada pesada, da mesma família visual das letras da logo. */
 const titulo = Alfa_Slab_One({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   display: 'swap',
   weight: '400',
   variable: '--fonte-titulo',

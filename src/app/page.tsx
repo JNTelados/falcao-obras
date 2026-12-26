@@ -3,7 +3,6 @@ import { Footer } from '@/components/layout/Footer';
 import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat';
 import { Palco } from '@/components/palco/Palco';
 import { About } from '@/components/sections/About';
-import { Faixa } from '@/components/sections/Faixa';
 import { Pedido } from '@/components/sections/Pedido';
 import { Services } from '@/components/sections/Services';
 import { Differentials } from '@/components/sections/Differentials';
@@ -29,7 +28,6 @@ export default function HomePage() {
 
       <main>
         <Palco />
-        <Faixa />
         <Services />
         <Pedido />
         <About />

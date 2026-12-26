@@ -46,7 +46,7 @@ export function Footer() {
 
           {/* Navegação */}
           <nav aria-label={t.footer.quickLinks} className="lg:col-span-2">
-            <h3 className="font-display text-xl text-white">
+            <h3 className="text-base text-white">
               {t.footer.quickLinks}
             </h3>
             <ul className="mt-5 grid gap-2.5 text-base">
@@ -66,7 +66,7 @@ export function Footer() {
 
           {/* Serviços */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-xl text-white">
+            <h3 className="text-base text-white">
               {t.footer.servicesTitle}
             </h3>
             <ul className="mt-5 grid gap-2.5 text-base">
@@ -86,7 +86,7 @@ export function Footer() {
 
           {/* Contato */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-xl text-white">
+            <h3 className="text-base text-white">
               {t.footer.contactTitle}
             </h3>
             <ul className="mt-5 grid gap-3.5 text-base">

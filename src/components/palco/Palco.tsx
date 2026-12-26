@@ -124,8 +124,6 @@ export function Palco() {
           <Falcao contorno tracado />
         </div>
 
-        <canvas className="fx fx-frente" aria-hidden="true" />
-
         <div className="hero-base">
           <div className="hero-texto">
             <p>{t.palco.casaTexto}</p>
@@ -141,9 +139,9 @@ export function Palco() {
               <LinkButton
                 href={whatsappHref()}
                 external
-                variant="whatsapp"
+                variant="ghost"
                 size="lg"
-                iconLeft={<WhatsAppGlyph className="h-5 w-5" />}
+                iconLeft={<WhatsAppGlyph className="h-5 w-5 text-[#1fae54]" />}
               >
                 {t.hero.ctaSecondary}
               </LinkButton>

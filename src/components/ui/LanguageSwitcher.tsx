@@ -62,11 +62,7 @@ export function LanguageSwitcher({ className, tone = 'solid' }: LanguageSwitcher
               active ? activeStyles[tone] : idleStyles[tone],
             )}
           >
-            <span aria-hidden="true" className="text-[0.8rem] leading-none">
-              {entry.flag}
-            </span>
-            {/* Em ecrãs muito estreitos fica só a bandeira, para o cabeçalho respirar */}
-            <span className="hidden min-[400px]:inline">{entry.short}</span>
+            <span aria-hidden="true">{entry.short}</span>
             <span className="sr-only">
               {active ? `${t.nav.language}: ${entry.label}` : t.nav.switchTo}
             </span>

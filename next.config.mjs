@@ -9,7 +9,7 @@ const nextConfig = {
   ...(isExport ? { output: 'export' } : {}),
   // Reduz o JS enviado ao cliente (tree-shaking de ícones e libs grandes).
   experimental: {
-    optimizePackageImports: ['lucide-react', 'framer-motion'],
+    optimizePackageImports: ['lucide-react'],
   },
   images: {
     formats: ['image/avif', 'image/webp'],

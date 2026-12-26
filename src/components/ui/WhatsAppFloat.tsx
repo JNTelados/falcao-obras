@@ -1,12 +1,9 @@
 'use client';
 
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useMenosMovimento } from '@/lib/useMenosMovimento';
-import { X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useI18n } from '@/i18n/I18nProvider';
-import { COMPANY, whatsappHref } from '@/lib/site';
-import { EASE } from '@/lib/motion';
+import { whatsappHref } from '@/lib/site';
+import { cn } from '@/lib/utils';
 
 /** Ícone oficial do WhatsApp (lucide não inclui a marca). */
 function WhatsAppGlyph({ className }: { className?: string }) {
@@ -17,75 +14,32 @@ function WhatsAppGlyph({ className }: { className?: string }) {
   );
 }
 
-/**
- * Botão fixo de WhatsApp com balão ao passar o rato e anel pulsante.
- */
+/** Botão fixo de WhatsApp. Só aparece depois da abertura, que já tem o seu próprio botão. */
 export function WhatsAppFloat() {
   const { t } = useI18n();
-  const reduce = useMenosMovimento();
-  const [showBubble, setShowBubble] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
+  const [visivel, setVisivel] = useState(false);
 
-  const closeBubble = () => {
-    setShowBubble(false);
-    setDismissed(true);
-  };
+  useEffect(() => {
+    const ver = () => setVisivel(window.scrollY > window.innerHeight * 0.4);
+    ver();
+    window.addEventListener('scroll', ver, { passive: true });
+    return () => window.removeEventListener('scroll', ver);
+  }, []);
 
   return (
-    <div className="fixed bottom-5 right-4 z-40 flex flex-col items-center gap-3 sm:bottom-7 sm:right-6">
-      <AnimatePresence>
-        {showBubble ? (
-          <motion.div
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.96 }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.97 }}
-            transition={{ duration: 0.3, ease: EASE }}
-            className="relative max-w-[16rem] rounded-2xl rounded-br-md border border-graphite-200/80 bg-white p-4 pr-9 shadow-lift"
-            role="status"
-          >
-            <button
-              type="button"
-              onClick={closeBubble}
-              aria-label={t.nav.close}
-              className="absolute right-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full text-graphite-400 transition-colors hover:bg-graphite-100 hover:text-graphite-700"
-            >
-              <X className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-            <p className="text-sm font-semibold text-graphite-950">{t.whatsappFloat.tooltip}</p>
-            <p className="mt-1 text-xs leading-relaxed text-graphite-500">
-              {COMPANY.phones[0].display} · {COMPANY.phones[1].display}
-            </p>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-
-      <motion.a
-        href={whatsappHref()}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={t.whatsappFloat.label}
-        onMouseEnter={() => !dismissed && setShowBubble(true)}
-        whileHover={reduce ? undefined : { scale: 1.06 }}
-        whileTap={reduce ? undefined : { scale: 0.96 }}
-        transition={{ duration: 0.25, ease: EASE }}
-        className="group relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift ring-4 ring-white/70 sm:h-16 sm:w-16"
-      >
-        {!reduce ? (
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 animate-pulse-ring rounded-full bg-[#25D366]/50"
-          />
-        ) : null}
-        <WhatsAppGlyph className="relative h-7 w-7" />
-        <span className="sr-only">{t.whatsappFloat.label}</span>
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-full bg-graphite-950 px-3.5 py-2 text-xs font-medium text-white opacity-0 shadow-card transition-opacity duration-300 group-hover:opacity-100 lg:block"
-        >
-          {t.whatsappFloat.label}
-        </span>
-      </motion.a>
-    </div>
+    <a
+      href={whatsappHref()}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t.whatsappFloat.label}
+      title={t.whatsappFloat.label}
+      className={cn(
+        'fixed bottom-5 right-4 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-card transition duration-300 hover:bg-[#1fbe5a] sm:bottom-6 sm:right-6',
+        !visivel && 'invisible translate-y-3 opacity-0',
+      )}
+    >
+      <WhatsAppGlyph className="h-7 w-7" />
+    </a>
   );
 }
 

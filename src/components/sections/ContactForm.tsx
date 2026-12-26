@@ -1,12 +1,9 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useMenosMovimento } from '@/lib/useMenosMovimento';
 import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Send } from 'lucide-react';
 import { useI18n } from '@/i18n/I18nProvider';
 import { SERVICE_IDS, whatsappHref } from '@/lib/site';
-import { EASE } from '@/lib/motion';
 import { Button } from '@/components/ui/Button';
 import { WhatsAppGlyph } from '@/components/ui/WhatsAppFloat';
 import { cn, phoneDigits } from '@/lib/utils';
@@ -36,7 +33,6 @@ function formatPhone(value: string) {
 
 export function ContactForm() {
   const { t } = useI18n();
-  const reduce = useMenosMovimento();
   const [values, setValues] = useState<FormState>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
@@ -129,18 +125,15 @@ export function ContactForm() {
 
   if (status === 'success') {
     return (
-      <motion.div
-        initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-        animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-        transition={{ duration: 0.45, ease: EASE }}
-        className="flex h-full flex-col items-center justify-center rounded-4xl border border-aqua-200/70 bg-gradient-to-b from-aqua-50/60 to-white p-9 text-center"
+      <div
+        className="flex h-full animate-fade-up flex-col items-center justify-center rounded-3xl bg-graphite-50 p-9 text-center"
         role="status"
         aria-live="polite"
       >
         <span className="inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-aqua-100 text-aqua-600 ring-1 ring-aqua-200">
           <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
         </span>
-        <h3 className="mt-6 font-display text-xl  text-graphite-950">
+        <h3 className="mt-6 text-xl text-graphite-950">
           {t.contact.form.successTitle}
         </h3>
         <p className="mt-3 max-w-md text-base leading-relaxed text-graphite-600">
@@ -160,7 +153,7 @@ export function ContactForm() {
             {t.hero.ctaSecondary}
           </a>
         </div>
-      </motion.div>
+      </div>
     );
   }
 
@@ -168,7 +161,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-4xl border border-graphite-200/70 bg-white p-7 sm:p-8"
+      className="rounded-3xl border border-graphite-200 bg-white p-6 sm:p-8"
       aria-label={t.contact.title}
     >
       <div className="grid gap-5 sm:grid-cols-2">
@@ -317,50 +310,35 @@ export function ContactForm() {
           href={whatsappHref()}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 py-4 text-[0.95rem] font-semibold text-white shadow-card transition-colors duration-300 hover:bg-[#1fbe5a]"
+          className="inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 font-semibold text-graphite-900 ring-1 ring-graphite-200 transition-shadow duration-200 hover:ring-graphite-400"
         >
-          <WhatsAppGlyph className="h-5 w-5" />
+          <WhatsAppGlyph className="h-5 w-5 text-[#1fae54]" />
           {t.hero.ctaSecondary}
         </a>
       </div>
 
-      <AnimatePresence>
-        {status === 'error' && Object.keys(errors).length === 0 ? (
-          <motion.p
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="mt-5 flex items-start gap-2.5 rounded-2xl border border-ember-200 bg-ember-50 px-4 py-3.5 text-base text-ember-700"
-            role="alert"
-          >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>
-              <strong className="font-semibold">{t.contact.form.errorTitle}. </strong>
-              {t.contact.form.errorText}
-            </span>
-          </motion.p>
-        ) : null}
-      </AnimatePresence>
+      {status === 'error' && Object.keys(errors).length === 0 ? (
+        <p
+          className="mt-5 flex animate-fade-up items-start gap-2.5 rounded-2xl border border-ember-200 bg-ember-50 px-4 py-3.5 text-base text-ember-700"
+          role="alert"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>
+            <strong className="font-semibold">{t.contact.form.errorTitle}. </strong>
+            {t.contact.form.errorText}
+          </span>
+        </p>
+      ) : null}
     </form>
   );
 }
 
 function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
   return (
-    <AnimatePresence>
-      {message ? (
-        <motion.p
-          id={id}
-          initial={{ opacity: 0, y: -4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          className="mt-2 flex items-center gap-1.5 text-[0.95rem] font-medium text-ember-600"
-          role="alert"
-        >
-          <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          {message}
-        </motion.p>
-      ) : null}
-    </AnimatePresence>
+    <p id={id} className="mt-2 flex items-center gap-1.5 text-[0.95rem] font-semibold text-ember-600" role="alert">
+      <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      {message}
+    </p>
   );
 }

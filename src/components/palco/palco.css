@@ -24,7 +24,7 @@
   --casca: clamp(34px, 5cqw, 80px);
   --telhado: 66cqh;
   position: relative;
-  height: 780vh;
+  height: 500vh;
 }
 .palco-tela {
   position: sticky;
@@ -33,7 +33,7 @@
   height: 100svh;
   overflow: hidden;
   container-type: size;
-  background: #fffdf8;
+  background: #fff;
   isolation: isolate;
 }
 .palco-tela > * {
@@ -50,7 +50,7 @@
 .letreiro {
   display: block;
   font-family: var(--fonte-titulo), Rockwell, Georgia, serif;
-  font-size: min(calc(91cqw / (var(--n1) * 0.69)), 21cqh);
+  font-size: min(calc(70cqw / (var(--n1) * 0.69)), 16cqh);
   line-height: 1;
   white-space: nowrap;
 }
@@ -75,13 +75,13 @@
 /* ---------- abertura ---------- */
 .hero-titulo {
   inset: 0;
-  padding: clamp(92px, 13cqh, 150px) 4.5cqw 0;
+  padding: clamp(104px, 17cqh, 190px) 6cqw 0;
   color: #1f2f68;
   pointer-events: none;
 }
 .letreiro-hero {
-  font-size: min(calc(86cqw / (var(--n2) * 0.69)), 24cqh);
-  line-height: 0.96;
+  font-size: min(calc(60cqw / (var(--n2) * 0.69)), 19cqh);
+  line-height: 1;
 }
 .letreiro-hero .mascara {
   display: table;
@@ -92,12 +92,12 @@
 }
 .hero-sub {
   margin-top: 0.12em;
-  font-size: min(5.6cqw, 7.6cqh);
+  font-size: min(4cqw, 5.4cqh);
   line-height: 1.1;
 }
 .hero-base {
   inset: auto 0 0;
-  padding: 0 4.5cqw clamp(20px, 4cqh, 44px);
+  padding: 0 6cqw clamp(24px, 6cqh, 60px);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -108,7 +108,6 @@
   color: #34416f;
   font-size: clamp(1rem, 2.1cqh, 1.15rem);
   line-height: 1.5;
-  font-weight: 500;
 }
 .hero-botoes {
   display: flex;
@@ -121,17 +120,15 @@
   align-items: center;
   gap: 8px;
   flex: none;
-  margin-right: 84px;
-  padding: 12px 20px;
-  border-radius: 99px;
-  background: #1f2f68;
-  color: #fff;
+  padding: 12px 0;
+  border-radius: 8px;
+  color: #1f2f68;
   font-size: 0.95rem;
   font-weight: 600;
-  transition: background 0.25s;
+  transition: color 0.2s;
 }
 .hero-pular:hover {
-  background: #d0231f;
+  color: #d0231f;
 }
 .falcao-ator {
   left: 50%;
@@ -157,13 +154,13 @@
   transform: translateY(125%);
 }
 .js .palco.pronto .hero-titulo .mascara > span {
-  animation: sobe 0.85s 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: sobe 0.75s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .js .palco.pronto .hero-titulo .mascara + .mascara > span {
-  animation-delay: 1.25s;
+  animation-delay: 0.28s;
 }
 .js .palco.pronto .hero-titulo .hero-sub > span {
-  animation-delay: 1.45s;
+  animation-delay: 0.4s;
 }
 @keyframes sobe {
   to {
@@ -171,7 +168,7 @@
   }
 }
 .palco.pronto .hero-base > * {
-  animation: surge 0.7s 1.6s both;
+  animation: surge 0.6s 0.55s both;
 }
 @keyframes surge {
   from {
@@ -183,11 +180,11 @@
   opacity: 1;
   stroke-dasharray: 1;
   animation:
-    traca 0.85s cubic-bezier(0.6, 0, 0.3, 1) both,
-    some 0.25s 0.85s forwards;
+    traca 0.5s cubic-bezier(0.6, 0, 0.3, 1) both,
+    some 0.2s 0.5s forwards;
 }
 .palco.pronto .falcao-cheio {
-  animation: aparece 0.4s 0.62s both;
+  animation: aparece 0.35s 0.3s both;
 }
 @keyframes traca {
   from {
@@ -217,8 +214,12 @@
 .mundo-recorte {
   inset: 0;
   overflow: hidden;
-  background: radial-gradient(circle at 50% var(--ly, 84%), #fcbf1d 0 var(--lr, 56cqh), #16224f calc(var(--lr, 56cqh) + 1px));
+  background: #fcbf1d;
   clip-path: circle(0 at 70% 45%);
+}
+/* céu noturno e lua: só no fim, com a casa inteira à vista */
+.mundo-recorte.noite {
+  background: radial-gradient(circle at 50% var(--ly, 84%), #fcbf1d 0 var(--lr, 56cqh), #16224f calc(var(--lr, 56cqh) + 1px));
 }
 .mundo {
   position: absolute;
@@ -531,10 +532,10 @@
     --ly: 66%;
     --ar: 50;
     --telhado: 40cqh;
-    height: 700vh;
+    height: 440vh;
   }
   .letreiro {
-    font-size: min(calc(90cqw / (var(--n2) * 0.7)), 13cqh);
+    font-size: min(calc(80cqw / (var(--n2) * 0.7)), 11cqh);
   }
   .letreiro .mascara {
     display: table;
@@ -547,13 +548,13 @@
     padding-top: 92px;
   }
   .letreiro-hero {
-    font-size: min(calc(88cqw / (var(--n2) * 0.7)), 17cqh);
+    font-size: min(calc(78cqw / (var(--n2) * 0.7)), 15cqh);
   }
   .letreiro-hero .mascara {
     margin-left: 0 !important;
   }
   .hero-sub {
-    font-size: min(7.6cqw, 5.4cqh);
+    font-size: min(6.4cqw, 4.6cqh);
   }
   .hero-base {
     padding-bottom: 18px;

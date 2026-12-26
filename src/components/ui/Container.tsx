@@ -44,7 +44,7 @@ export function Section({
   const Tag = as;
   const spacings = {
     compact: 'py-14 sm:py-16',
-    default: 'pb-20 pt-26 lg:py-30',
+    default: 'pb-16 pt-24 lg:pb-24 lg:pt-28',
     loose: 'py-22 sm:py-30 lg:py-36',
   } as const;
 

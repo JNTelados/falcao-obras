@@ -13,7 +13,7 @@ export function Contact() {
   const { t } = useI18n();
 
   return (
-    <Section id="contacto" className="bg-canvas" labelledBy="contacto-title">
+    <Section id="contacto" className="bg-white" labelledBy="contacto-title">
       <Container size="wide">
         <SectionHeading
           align="left"
@@ -23,19 +23,19 @@ export function Contact() {
           titleId="contacto-title"
         />
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-12">
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-7">
             <ContactForm />
           </Reveal>
 
-          <Reveal className="flex flex-col rounded-4xl bg-aqua-500 p-7 text-white sm:p-9 lg:col-span-5" delay={0.08}>
-            <h3 className="font-display text-3xl leading-tight">{t.contact.infoTitle}</h3>
-            <p className="mt-2 text-lg leading-snug">{t.contact.infoText}</p>
+          <Reveal className="lg:col-span-5 lg:pt-8" delay={0.08}>
+            <h3 className="text-xl leading-tight text-graphite-900">{t.contact.infoTitle}</h3>
+            <p className="mt-2 text-base leading-relaxed text-graphite-600">{t.contact.infoText}</p>
 
-            <ul className="mt-7 grid gap-1">
+            <ul className="mt-6 grid gap-2">
               {COMPANY.phones.map((phone, i) => (
                 <li key={phone.raw}>
-                  <a href={telHref(i)} className="font-display text-[2.4rem] leading-tight transition-colors hover:text-flame-400 sm:text-5xl">
+                  <a href={telHref(i)} className="font-display text-3xl leading-tight text-graphite-900 transition-colors hover:text-ember-500 sm:text-4xl">
                     {phone.display}
                   </a>
                 </li>
@@ -46,28 +46,32 @@ export function Contact() {
               href={whatsappHref()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 flex items-center gap-4 rounded-3xl bg-white px-5 py-4 text-graphite-900 transition-transform duration-300 hover:-translate-y-1"
+              className="mt-8 flex items-center gap-4 border-t border-graphite-200 pt-5 text-graphite-900 transition-colors hover:text-ember-500"
             >
-              <WhatsAppGlyph className="h-9 w-9 shrink-0 text-[#1fae54]" />
+              <WhatsAppGlyph className="h-7 w-7 shrink-0 text-[#1fae54]" />
               <span>
-                <span className="block text-lg font-bold">{t.contact.whatsappTitle}</span>
+                <span className="block font-semibold">{t.contact.whatsappTitle}</span>
                 <span className="block text-[0.95rem] text-graphite-600">{t.contact.whatsappText}</span>
               </span>
             </a>
-            <a href={mailHref()} className="mt-5 inline-flex items-center gap-3 break-all text-lg font-semibold hover:text-flame-400">
-              <Mail className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <a
+              href={mailHref()}
+              className="mt-5 flex items-center gap-4 break-all border-t border-graphite-200 pt-5 font-semibold text-graphite-900 transition-colors hover:text-ember-500"
+            >
+              <Mail className="mx-0.5 h-6 w-6 shrink-0 text-ember-500" aria-hidden="true" />
               {COMPANY.email}
             </a>
 
-            <ul className="mt-auto grid gap-4 border-t-2 border-white/30 pt-6 text-base max-lg:mt-7">
-              <li className="flex gap-3">
-                <Timer className="mt-0.5 h-5 w-5 shrink-0 text-flame-400" aria-hidden="true" />
-                <span className="font-semibold">{t.contact.responseTime}</span>
+            <ul className="mt-5 grid gap-4 border-t border-graphite-200 pt-5 text-[0.95rem] leading-relaxed text-graphite-600">
+              <li className="flex gap-4">
+                <Timer className="mx-0.5 h-6 w-6 shrink-0 text-ember-500" aria-hidden="true" />
+                {t.contact.responseTime}
               </li>
-              <li className="flex gap-3">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-flame-400" aria-hidden="true" />
+              <li className="flex gap-4">
+                <ShieldCheck className="mx-0.5 h-6 w-6 shrink-0 text-ember-500" aria-hidden="true" />
                 <span>
-                  <span className="font-semibold">{t.differentials.items.garantia.title}.</span> {t.differentials.items.garantia.text}
+                  <span className="font-semibold text-graphite-900">{t.differentials.items.garantia.title}.</span>{' '}
+                  {t.differentials.items.garantia.text}
                 </span>
               </li>
             </ul>

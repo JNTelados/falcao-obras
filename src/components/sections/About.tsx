@@ -3,42 +3,37 @@
 import { useI18n } from '@/i18n/I18nProvider';
 import { Container, Section } from '@/components/ui/Container';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
+import { SectionHeading } from '@/components/ui/SectionHeading';
 
 export function About() {
   const { t } = useI18n();
 
   return (
-    <Section id="sobre" className="overflow-hidden bg-ember-500 text-white" labelledBy="sobre-title">
+    <Section id="sobre" className="bg-white" labelledBy="sobre-title">
       <Container size="wide">
-        <Reveal>
-          <p className="font-bold text-flame-400">{t.about.eyebrow}</p>
-          <h2 id="sobre-title" className="mt-3 max-w-5xl font-display text-[2.4rem] leading-[1.02] sm:text-6xl lg:text-[5.2rem]">
-            {t.about.title}
-          </h2>
-        </Reveal>
-
-        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12">
-          <Reveal className="flex items-end gap-4 lg:col-span-5 lg:block">
-            <span className="block font-display text-[8.5rem] leading-[0.8] text-flame-400 sm:text-[13rem] lg:text-[19rem]">
-              {t.about.badgeYears}
-            </span>
-            <span className="block font-display text-3xl lg:mt-6 lg:text-5xl">{t.about.badgeYearsLabel}</span>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <Reveal className="lg:col-span-5">
+            <SectionHeading align="left" eyebrow={t.about.eyebrow} title={t.about.title} titleId="sobre-title" />
+            <p className="mt-8 flex items-end gap-4 text-ember-500 lg:mt-12">
+              <span className="font-display text-7xl leading-[0.8] lg:text-8xl">{t.about.badgeYears}</span>
+              <span className="text-lg font-semibold leading-none text-graphite-900">{t.about.badgeYearsLabel}</span>
+            </p>
           </Reveal>
-          <Reveal className="lg:col-span-7" delay={0.05}>
-            <p className="text-xl font-semibold leading-snug sm:text-2xl">{t.about.lead}</p>
+          <Reveal className="lg:col-span-7 lg:pt-9">
+            <p className="text-xl font-semibold leading-relaxed text-graphite-900">{t.about.lead}</p>
             {t.about.body.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)} className="mt-5 max-w-2xl text-lg leading-relaxed text-white/90">
+              <p key={paragraph.slice(0, 24)} className="mt-5 text-lg leading-relaxed text-graphite-600">
                 {paragraph}
               </p>
             ))}
           </Reveal>
         </div>
 
-        <RevealGroup as="ul" className="mt-14 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4" staggerChildren={0.08}>
+        <RevealGroup className="mt-14 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
           {t.about.highlights.map((h) => (
-            <RevealItem as="li" key={h.title} className="border-t-4 border-flame-400 pt-4">
-              <h3 className="font-display text-xl leading-tight">{h.title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-white/90">{h.text}</p>
+            <RevealItem key={h.title} className="border-t border-graphite-200 pt-5">
+              <h3 className="text-lg leading-tight text-graphite-900">{h.title}</h3>
+              <p className="mt-2 text-base leading-relaxed text-graphite-600">{h.text}</p>
             </RevealItem>
           ))}
         </RevealGroup>

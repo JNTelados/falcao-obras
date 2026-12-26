@@ -1,12 +1,7 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { useMenosMovimento } from '@/lib/useMenosMovimento';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { EASE } from '@/lib/motion';
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'whatsapp' | 'outlineLight';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'whatsapp';
 type Size = 'sm' | 'md' | 'lg';
 
 interface CommonProps {
@@ -20,33 +15,20 @@ interface CommonProps {
 }
 
 const base =
-  'group relative inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-semibold tracking-tight transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60';
+  'group relative inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-semibold tracking-tight transition duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60';
 
 const sizes: Record<Size, string> = {
   sm: 'px-5 py-2.5 text-sm',
   md: 'px-6 py-3 text-[0.95rem]',
-  lg: 'px-8 py-4 text-base',
+  lg: 'px-7 py-3.5 text-base',
 };
 
 const variants: Record<Variant, string> = {
-  primary:
-    'bg-graphite-900 text-white hover:bg-ember-500',
-  secondary:
-    'bg-ember-500 text-white shadow-gold hover:bg-graphite-900',
-  ghost:
-    'bg-white text-graphite-700 ring-1 ring-graphite-200 hover:ring-graphite-300 hover:text-graphite-950 shadow-soft',
-  outlineLight:
-    'bg-white/10 text-white ring-1 ring-white/25 hover:bg-white/20',
-  whatsapp:
-    'bg-[#25D366] text-white shadow-card hover:bg-[#1fbe5a] hover:shadow-lift',
+  primary: 'bg-graphite-900 text-white hover:bg-graphite-700',
+  secondary: 'bg-ember-500 text-white hover:bg-ember-600',
+  ghost: 'bg-white text-graphite-900 ring-1 ring-graphite-200 hover:ring-graphite-400',
+  whatsapp: 'bg-[#25D366] text-white hover:bg-[#1fbe5a]',
 };
-
-const hoverMotion = {
-  y: -2,
-  transition: { duration: 0.28, ease: EASE },
-};
-
-const tapMotion = { scale: 0.975 };
 
 function Inner({ children, iconLeft, iconRight }: Pick<CommonProps, 'children' | 'iconLeft' | 'iconRight'>) {
   return (
@@ -54,10 +36,7 @@ function Inner({ children, iconLeft, iconRight }: Pick<CommonProps, 'children' |
       {iconLeft ? <span className="shrink-0" aria-hidden="true">{iconLeft}</span> : null}
       <span className="relative">{children}</span>
       {iconRight ? (
-        <span
-          className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5"
-          aria-hidden="true"
-        >
+        <span className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
           {iconRight}
         </span>
       ) : null}
@@ -87,22 +66,19 @@ export function Button({
   ariaLabel,
   ariaBusy,
 }: ButtonProps) {
-  const reduce = useMenosMovimento();
   return (
-    <motion.button
+    <button
       type={type}
       onClick={onClick}
       disabled={disabled}
       aria-label={ariaLabel}
       aria-busy={ariaBusy}
-      whileHover={reduce || disabled ? undefined : hoverMotion}
-      whileTap={reduce || disabled ? undefined : tapMotion}
       className={cn(base, sizes[size], variants[variant], fullWidth && 'w-full', className)}
     >
       <Inner iconLeft={iconLeft} iconRight={iconRight}>
         {children}
       </Inner>
-    </motion.button>
+    </button>
   );
 }
 
@@ -124,19 +100,16 @@ export function LinkButton({
   external,
   ariaLabel,
 }: LinkButtonProps) {
-  const reduce = useMenosMovimento();
   return (
-    <motion.a
+    <a
       href={href}
       aria-label={ariaLabel}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      whileHover={reduce ? undefined : hoverMotion}
-      whileTap={reduce ? undefined : tapMotion}
       className={cn(base, sizes[size], variants[variant], fullWidth && 'w-full', className)}
     >
       <Inner iconLeft={iconLeft} iconRight={iconRight}>
         {children}
       </Inner>
-    </motion.a>
+    </a>
   );
 }

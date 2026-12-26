@@ -18,7 +18,7 @@ export function Location() {
   ];
 
   return (
-    <Section id="localizacao" className="bg-canvas-deep" labelledBy="localizacao-title">
+    <Section id="localizacao" className="bg-white" labelledBy="localizacao-title">
       <Container size="wide">
         <SectionHeading
           align="left"
@@ -28,8 +28,8 @@ export function Location() {
           titleId="localizacao-title"
         />
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-12">
-          <Reveal className="flex flex-col overflow-hidden rounded-4xl bg-graphite-900 text-white lg:col-span-7">
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <Reveal className="flex flex-col overflow-hidden rounded-3xl border border-graphite-200 lg:col-span-7">
             <iframe
               title={t.location.mapTitle}
               src={mapsEmbedSrc()}
@@ -37,49 +37,52 @@ export function Location() {
               referrerPolicy="no-referrer-when-downgrade"
               className="h-80 w-full flex-1 border-0 lg:h-auto"
             />
-            <div className="flex flex-col items-start justify-between gap-5 p-7 sm:flex-row sm:items-center">
+            <div className="flex flex-col items-start justify-between gap-5 p-6 sm:flex-row sm:items-center">
               <p>
-                <span className="block font-bold text-flame-400">{t.location.addressLabel}</span>
-                <span className="mt-1 block text-lg font-semibold leading-snug">
+                <span className="block text-[0.95rem] text-graphite-600">{t.location.addressLabel}</span>
+                <span className="mt-1 block text-lg font-semibold leading-snug text-graphite-900">
                   {street}
                   <br />
                   {postalCode} {locality}, {region}
                 </span>
               </p>
-              <LinkButton href={mapsHref()} external variant="secondary" className="shrink-0 hover:!bg-ember-600" iconRight={<ExternalLink className="h-4 w-4" />}>
+              <LinkButton href={mapsHref()} external variant="ghost" className="shrink-0" iconRight={<ExternalLink className="h-4 w-4" />}>
                 {t.location.directions}
               </LinkButton>
             </div>
           </Reveal>
 
-          <div className="grid gap-5 lg:col-span-5">
-            <Reveal className="rounded-4xl bg-flame-400 p-7 text-graphite-900 sm:p-8" delay={0.05}>
-              <h3 className="font-display text-2xl">{t.location.hoursLabel}</h3>
-              <dl className="mt-4 text-lg">
+          <Reveal className="grid content-start gap-10 lg:col-span-5" delay={0.08}>
+            <div>
+              <h3 className="text-xl text-graphite-900">{t.location.hoursLabel}</h3>
+              <dl className="mt-3 text-base">
                 {horas.map(([dia, pt, en]) => (
-                  <div key={dia} className="flex justify-between gap-4 border-t-2 border-graphite-900/15 py-2.5">
+                  <div key={dia} className="flex justify-between gap-4 border-t border-graphite-200 py-3">
                     <dt>{dia}</dt>
-                    <dd className="text-right font-bold">{locale === 'en' ? en : pt}</dd>
+                    <dd className="text-right font-semibold text-graphite-900">{locale === 'en' ? en : pt}</dd>
                   </div>
                 ))}
               </dl>
-            </Reveal>
+            </div>
 
-            <Reveal className="rounded-4xl bg-white p-7 text-graphite-900 sm:p-8" delay={0.1}>
-              <h3 className="font-display text-2xl">{t.location.coverageLabel}</h3>
-              <p className="mt-3 text-lg leading-relaxed">{t.location.coverage.join(', ')}.</p>
-              <h4 className="mt-6 font-display text-2xl">{t.location.travelTitle}</h4>
+            <div>
+              <h3 className="text-xl text-graphite-900">{t.location.coverageLabel}</h3>
+              <p className="mt-2 text-base leading-relaxed">{t.location.coverage.join(', ')}.</p>
+            </div>
+
+            <div>
+              <h3 className="text-xl text-graphite-900">{t.location.travelTitle}</h3>
               <ul className="mt-3 grid grid-cols-2 gap-4">
                 {t.location.travelFees.map((item) => (
                   <li key={item.region}>
-                    <span className="block font-display text-4xl text-ember-500">{item.fee}</span>
-                    <span className="text-base font-semibold">{item.region}</span>
+                    <span className="block font-display text-3xl text-ember-500">{item.fee}</span>
+                    <span className="text-base">{item.region}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-base leading-relaxed text-graphite-600">{t.location.travelNote}</p>
-            </Reveal>
-          </div>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-graphite-600">{t.location.travelNote}</p>
+            </div>
+          </Reveal>
         </div>
       </Container>
     </Section>
